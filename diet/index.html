@@ -157,7 +157,7 @@ b,strong{font-weight:800}
   background:#F4F7FA;color:#9AA6B4;border:1.5px solid transparent;transition:.2s}
 .wk.on .c{background:#2FC6A6;color:#fff;box-shadow:0 3px 8px rgba(47,198,166,.26)}
 .wk.today .c{border-color:#B9E9DC}
-.wk .d{height:9px;font-size:8px;line-height:9px;opacity:0}
+.wk .d{width:5px;height:5px;border-radius:50%;background:#FF9B84;opacity:0;transition:.2s}
 .wk.on .d{opacity:1}
 .btn-ex{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:16px;
   background:#F2F6F9;color:#5C6979;font-size:14.5px;font-weight:800;letter-spacing:-.3px;transition:.16s}
@@ -189,7 +189,7 @@ b,strong{font-weight:800}
 .cell.future{background:#FAFCFD;color:#C6D1DC}
 .cell.today{box-shadow:inset 0 0 0 2px #2FC6A6}
 .cell:active{transform:scale(.94)}
-.cell .ex{position:absolute;right:2px;bottom:0;font-size:8.5px;line-height:1;opacity:.95}
+.cell .ex{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:#FF8B7B;opacity:.95}
 .legend{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px;font-size:10.5px;font-weight:700;color:#A9B4C1;letter-spacing:-.2px}
 .legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 
@@ -419,7 +419,7 @@ b,strong{font-weight:800}
       <span><i style="background:#2FC6A6"></i>루틴 90%↑</span>
       <span><i style="background:rgba(47,198,166,.45)"></i>70%↑</span>
       <span><i style="background:rgba(47,198,166,.2)"></i>그 외</span>
-      <span>🏋️‍♀️ 운동한 날</span>
+      <span><i style="background:#FF8B7B;border-radius:50%"></i>운동한 날</span>
     </div>
   </section>
 
@@ -901,7 +901,7 @@ function renderWorkout(){
     if(on) count++;
     var dt = parseKey(k);
     var cls = 'wk' + (on ? ' on' : '') + (k === tk ? ' today' : '');
-    html += '<div class="' + cls + '"><span class="c">' + DAYS_KO[dt.getDay()] + '</span><span class="d" aria-hidden="true">🏋️‍♀️</span></div>';
+    html += '<div class="' + cls + '"><span class="c">' + DAYS_KO[dt.getDay()] + '</span><span class="d" aria-hidden="true"></span></div>';
   }
   document.getElementById('weekStrip').innerHTML = html;
   document.getElementById('weekChip').textContent = count + ' / ' + goal + '회';
@@ -952,7 +952,7 @@ function renderCalendar(){
     } else if(rec && rec.w){
       style = 'background:#F0F6FA;color:#5C7A8F';
     }
-    var ex = (rec && rec.workout) ? '<i class="ex">🏋️‍♀️</i>' : '';
+    var ex = (rec && rec.workout) ? '<i class="ex" title="운동한 날"></i>' : '';
     html += '<button class="' + cls + '" style="' + style + '" data-k="' + k + '" aria-label="' + (calM+1) + '월 ' + dd + '일">' + dd + ex + '</button>';
   }
   document.getElementById('calGrid').innerHTML = html;
