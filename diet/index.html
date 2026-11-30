@@ -84,7 +84,7 @@ b,strong{font-weight:800}
 .saved{font-size:11px;font-weight:800;color:#2FC6A6;opacity:0;transition:opacity .2s}
 .saved.on{opacity:1}
 .waist-row{display:flex;align-items:center;gap:8px;margin-top:11px;padding:9px 12px;border-radius:14px;background:#F7FAFC}
-.waist-row>span{font-size:12.5px;font-weight:700;color:#6C7A8A}
+.waist-row>span{font-size:12.5px;font-weight:700;color:#6C7A8A;white-space:nowrap;flex:0 0 auto}
 .waist-row em{font-style:normal;font-size:10.5px;color:#A9B4C1;margin-left:4px;font-weight:700}
 .waist-row input{flex:1 1 auto;min-width:0;border:0;background:transparent;text-align:right;font-size:16px;font-weight:700;padding:0}
 .waist-row input:focus{outline:none}
@@ -732,8 +732,11 @@ function renderChart(){
   }
   if(list.length === 0){
     box.innerHTML = '<div class="chart-empty">' +
-      '<svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true">' +
-      '<line x1="4" y1="74" x2="296" y2="40" stroke="#E4EBF1" stroke-width="2" stroke-dasharray="6 8" stroke-linecap="round"/>' +
+      '<svg viewBox="0 0 340 176" preserveAspectRatio="none" aria-hidden="true">' +
+      '<line x1="36" y1="46" x2="328" y2="46" stroke="#F1F6F9" stroke-width="1"/>' +
+      '<line x1="36" y1="92" x2="328" y2="92" stroke="#F1F6F9" stroke-width="1"/>' +
+      '<line x1="36" y1="138" x2="328" y2="138" stroke="#F1F6F9" stroke-width="1"/>' +
+      '<path d="M36 152 C 100 150, 140 140, 190 134 C 240 128, 290 122, 328 118" fill="none" stroke="#DCE7EF" stroke-width="2.4" stroke-dasharray="2 9" stroke-linecap="round"/>' +
       '</svg><p>체중을 기록하면<br>변화 그래프가 그려져요</p></div>';
     return;
   }
@@ -898,7 +901,7 @@ function renderWorkout(){
     if(on) count++;
     var dt = parseKey(k);
     var cls = 'wk' + (on ? ' on' : '') + (k === tk ? ' today' : '');
-    html += '<div class="' + cls + '"><span class="c">' + DAYS_KO[dt.getDay()] + '</span><span class="d">🏋️‍♀️</span></div>';
+    html += '<div class="' + cls + '"><span class="c">' + DAYS_KO[dt.getDay()] + '</span><span class="d" aria-hidden="true">🏋️‍♀️</span></div>';
   }
   document.getElementById('weekStrip').innerHTML = html;
   document.getElementById('weekChip').textContent = count + ' / ' + goal + '회';
