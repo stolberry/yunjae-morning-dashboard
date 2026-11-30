@@ -56,7 +56,7 @@ b,strong{font-weight:800}
 .rm-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#6FE3C6,#2FC6A6);transition:width .45s cubic-bezier(.3,.9,.3,1)}
 .rm-node{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px}
 .rm-dot{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;letter-spacing:-.3px;
-  background:#EFF4F8;color:#98A5B4;border:2px solid transparent;transition:.25s}
+  background:#EFF4F8;color:#7F8D9C;border:2px solid transparent;transition:.25s}
 .rm-node.done .rm-dot{background:#2FC6A6;color:#fff;border-color:#2FC6A6;box-shadow:0 3px 8px rgba(47,198,166,.28)}
 .rm-node.next .rm-dot{background:#fff;color:#0E9C82;border-color:#2FC6A6;box-shadow:0 0 0 4px rgba(47,198,166,.13)}
 .rm-cap{font-size:9.5px;font-weight:800;color:#A6B2C0;letter-spacing:-.1px;height:12px}
@@ -206,7 +206,7 @@ b,strong{font-weight:800}
 .scrim.on{opacity:1;pointer-events:auto}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;width:100%;max-width:440px;margin:0 auto;
   background:#fff;border-radius:24px 24px 0 0;padding:6px 18px calc(20px + env(safe-area-inset-bottom));
-  max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  max-height:88vh;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
   transform:translateY(103%);transition:transform .28s cubic-bezier(.2,.85,.25,1);box-shadow:0 -8px 30px rgba(18,29,40,.14)}
 .sheet.on{transform:translateY(0)}
 .grab{width:38px;height:4px;border-radius:99px;background:#E1E8EF;margin:0 auto 12px}
@@ -219,10 +219,10 @@ b,strong{font-weight:800}
 .inp input{flex:1 1 auto;min-width:0;border:0;background:transparent;font-size:17px;font-weight:800;text-align:right;padding:0}
 .inp input:focus{outline:none}
 .inp span{font-size:12px;font-weight:700;color:#9AA6B4}
-.steps-edit{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.step-inp{display:flex;align-items:center;gap:6px;background:#F7FAFC;border-radius:13px;padding:9px 11px}
+.steps-edit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.step-inp{display:flex;align-items:center;gap:6px;background:#F7FAFC;border-radius:13px;padding:9px 11px;min-width:0;overflow:hidden}
 .step-inp span{font-size:11px;font-weight:800;color:#A3AEBC;flex:0 0 auto}
-.step-inp input{flex:1 1 auto;min-width:0;border:0;background:transparent;font-size:15px;font-weight:800;text-align:right;padding:0}
+.step-inp input{flex:1 1 auto;width:100%;min-width:0;border:0;background:transparent;font-size:15px;font-weight:800;text-align:right;padding:0}
 .step-inp input:focus{outline:none}
 .step-inp em{font-style:normal;font-size:11px;font-weight:700;color:#9AA6B4}
 .stepper{display:flex;align-items:center;justify-content:space-between;background:#F7FAFC;border-radius:13px;padding:7px 8px}
@@ -235,7 +235,7 @@ b,strong{font-weight:800}
 .err{min-height:16px;font-size:11.5px;font-weight:700;color:#E1663F;margin:-6px 0 8px}
 .hint{font-size:11px;line-height:1.6;color:#A9B4C1;font-weight:600;margin:12px 0 0;text-align:center}
 .data-row{display:flex;gap:8px}
-.data-row .btn{background:#F4F7FA;color:#5C6979;padding:12px;font-size:13px}
+.data-row .btn{flex:1 1 0;min-width:0;width:auto;background:#F4F7FA;color:#5C6979;padding:12px;font-size:13px}
 .divider{height:1px;background:#F1F5F8;margin:16px 0}
 
 /* day sheet */
@@ -792,8 +792,8 @@ function renderChart(){
   }
   // 마지막 값 라벨
   var last = pts[n-1];
-  var lx = Math.min(W - PR, Math.max(PL, last.x));
-  var ly = last.y - 12 < 10 ? last.y + 18 : last.y - 12;
+  var lx = Math.min(W - 22, Math.max(PL, last.x));
+  var ly = last.y - 13 < 10 ? last.y + 19 : last.y - 13;
   out += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#0E9C82" stroke="#fff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">' + fmtW(last.w) + '</text>';
 
   // x축 날짜 라벨
