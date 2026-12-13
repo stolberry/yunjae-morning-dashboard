@@ -126,7 +126,10 @@
   .card .ex b{color:var(--navy)}
 
   .foot{margin-top:20px;text-align:center;font-size:11.5px;color:#8A8377;font-weight:800;line-height:1.7}
-  .poke-float{position:fixed;pointer-events:none;opacity:.9;z-index:5;filter:drop-shadow(0 6px 12px rgba(0,0,0,.12))}
+  .masthead .poke{position:absolute;left:16px;bottom:9px;width:46px;height:46px;object-fit:contain;opacity:.95;pointer-events:none}
+  .cheer .buddy{display:flex;align-items:center;gap:2px}
+  .cheer .buddy img{width:60px;height:60px;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(120,80,0,.22))}
+  .corner .card .poke{position:absolute;right:16px;top:14px;width:48px;height:48px;object-fit:contain;opacity:.92;pointer-events:none}
 
   /* ---------- mini dictionary popup ---------- */
   .dict-ov{position:fixed;inset:0;background:rgba(16,42,67,.42);z-index:90;display:none}
@@ -279,6 +282,9 @@
     var meta = el('div','mast-meta');
     meta.innerHTML = '<span>'+fmtDate(d.date)+'</span><i></i><span>'+esc(d.weekday)+'</span><i></i><span>제 '+d.issue+' 호</span>';
     m.appendChild(meta);
+    var mastPoke = document.createElement('img');
+    mastPoke.src = POKE[1]; mastPoke.className = 'poke'; mastPoke.alt = '';
+    m.appendChild(mastPoke);
     app.appendChild(m);
 
     var cheer = el('section','cheer');
@@ -287,8 +293,14 @@
     left.appendChild(el('div','line2', esc(d.cheer)));
     left.appendChild(el('div','line2','🎯 '+esc(d.mission)));
     cheer.appendChild(left);
-    var cimg = document.createElement('img'); cimg.src = POKE[0]; cimg.alt='리자몽';
-    cheer.appendChild(cimg);
+    var buddy = el('div','buddy');
+    [POKE[0], POKE[2]].forEach(function(src, i){
+      var cimg = document.createElement('img');
+      cimg.src = src; cimg.alt = i === 0 ? '리자몽' : '루나아라';
+      if(i === 1) cimg.style.width = '50px';
+      buddy.appendChild(cimg);
+    });
+    cheer.appendChild(buddy);
     app.appendChild(cheer);
 
     var grid = el('div','grid');
@@ -317,6 +329,9 @@
     corner.appendChild(id);
 
     var pv = el('section','card');
+    var pvPoke = document.createElement('img');
+    pvPoke.src = POKE[3]; pvPoke.className = 'poke'; pvPoke.alt = '';
+    pv.appendChild(pvPoke);
     pv.appendChild(el('span','badge','🗣️ 오늘의 속담'));
     pv.appendChild(el('h3','', esc(d.proverb.word)));
     pv.appendChild(el('p',null, esc(d.proverb.mean)));
@@ -328,21 +343,8 @@
       '윤재 어린이 일간신문 · 제'+d.issue+'호 ('+d.date+')<br>'+
       '기사 출처는 각 기사 아래에 있어요. 사진은 실제 뉴스 보도 사진입니다.'));
 
-    // 포켓몬 살짝 배치
-    var spots = [
-      {img:POKE[1], top:'20%', right:'-6px', w:'96px'},
-      {img:POKE[2], top:'64%', left:'-8px', w:'84px'},
-      {img:POKE[3], top:'88%', right:'2%', w:'90px'}
-    ];
-    spots.forEach(function(s){
-      var im = document.createElement('img');
-      im.src = s.img; im.className='poke-float'; im.alt='';
-      im.style.width = s.w;
-      if(s.top) im.style.top = s.top;
-      if(s.left) im.style.left = s.left;
-      if(s.right) im.style.right = s.right;
-      document.body.appendChild(im);
-    });
+    // 포켓몬은 지면의 빈자리(제호 아래·배너·속담 카드)에만 살짝
+  }
 
     document.getElementById('todayLabel').textContent = '📰 '+d.date.replace(/-/g,'.')+' ('+d.weekday+') 제'+d.issue+'호';
   }
