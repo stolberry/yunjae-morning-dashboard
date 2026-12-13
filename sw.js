@@ -2,7 +2,7 @@
    같은 주소의 파일만 캐시하고, 항상 네트워크를 먼저 확인합니다.
    페이지(문서) 요청은 브라우저 캐시를 건너뛰고 새로 받아, 고친 화면이 바로 보이게 합니다.
    📰 오늘의 신문 데이터(data/latest.json)는 캐시를 쓰지 않고 항상 새로 받습니다. */
-var CACHE = 'yj-pokemon-morning-v112';
+var CACHE = 'yj-pokemon-morning-v113';
 
 self.addEventListener('install', function () {
   self.skipWaiting();
