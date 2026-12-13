@@ -45,12 +45,13 @@
   .cheer .txt .mi{display:block;margin-top:.3mm;font-weight:800;color:#5C3A00;font-size:6.9pt}
 
   /* ---------- columns ---------- */
-  .cols{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:1.8mm;min-height:0}
-  .col{display:flex;flex-direction:column;gap:var(--gap);min-height:0}
-  .col + .col{border-left:.5pt solid var(--thin);padding-left:4mm;margin-left:-.4mm}
+  /* 두 단: 기사를 위에서 아래로 흘려 단을 채우므로 4건이든 5건이든 자동으로 나뉜다 */
+  .cols{flex:1;column-count:2;column-gap:4mm;column-rule:.5pt solid var(--thin);margin-top:1.8mm;min-height:0;column-fill:auto}
+  .art{break-inside:avoid;page-break-inside:avoid;margin:0 0 var(--gap)}
+  .art:last-child{margin-bottom:0}
 
   .art{border-bottom:.6pt solid var(--thin);padding-bottom:1.4mm}
-  .art:last-child{border-bottom:0;padding-bottom:0}
+  .art:last-of-type{border-bottom:0;padding-bottom:0}
   .art .hd{display:flex;align-items:center;gap:1.2mm;margin-bottom:.4mm}
   .art .badge{font-size:6pt;font-weight:900;color:#fff;background:var(--navy);border-radius:6pt;padding:.5mm 1.8mm;letter-spacing:.3pt;flex:none}
   .art h2{font-family:"Noto Serif KR","Nanum Myeongjo",serif;font-size:var(--title);line-height:1.14;letter-spacing:-.35pt;
@@ -109,10 +110,7 @@
 (function(){
   var POKE = ['../assets/charizard-6.png','../assets/solgaleo-791.png','../assets/lunala-792.png','../assets/snorlax-143.png'];
   var host = document.getElementById('paperBody');
-  // 인쇄용에서 표·그래프를 넣을 기사 (지면이 A4 한 장이라 세 개만)
-  var EXTRA_OK = { expo:1, sports:1, science:1 };
-  // 지면에서 어느 단에 놓을지 (기사 4개 = 한 단에 2개씩, 두 단 높이를 고르게)
-  var COL = { g20:1, sports:1, expo:2, science:2 };
+  // 표·그래프는 기사에 있으면 그대로 지면에 넣는다 (기사 id에 기대지 않음)
 
   var q = new URLSearchParams(location.search);           // 맞춤 조절용(인쇄 검수)
   var R = document.documentElement.style;
@@ -192,7 +190,6 @@
     host.appendChild(ch);
 
     var cols = el('div','cols');
-    var c1 = el('div','col'), c2 = el('div','col');
     d.articles.forEach(function(a,i){
       var card = el('article','art');
       var hd = el('div','hd'); hd.appendChild(el('span','badge', esc(a.emoji+' '+a.field)));
@@ -207,10 +204,9 @@
         card.appendChild(f);
       }
       a.body.forEach(function(t){ card.appendChild(el('p','tx', tx(t))); });
-      if(EXTRA_OK[a.id]){ var x = extra(a.extra); if(x) card.appendChild(x); }
-      ((COL[a.id] || (i < 3 ? 1 : 2)) === 2 ? c2 : c1).appendChild(card);
+      if(a.extra){ var x = extra(a.extra); if(x) card.appendChild(x); }
+      cols.appendChild(card);
     });
-    cols.appendChild(c1); cols.appendChild(c2);
     host.appendChild(cols);
 
     var bot = el('div','bottom');
