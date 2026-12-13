@@ -87,14 +87,18 @@
 
   /* ---------- bottom corner ---------- */
   .bottom{display:grid;grid-template-columns:1.02fr .98fr;gap:2.6mm;margin-top:1.4mm;border-top:1pt solid var(--navy);padding-top:1.3mm}
-  .bcard{border:.5pt solid var(--thin);border-radius:1mm;padding:1.1mm 1.8mm;background:#FFFBEE}
-  .bcard .lb{font-size:5.8pt;font-weight:900;color:#fff;background:#B3261E;border-radius:6pt;padding:.5mm 1.8mm;display:inline-block}
-  .bcard .w{font-family:"Noto Serif KR","Nanum Myeongjo",serif;font-size:10.6pt;font-weight:900;color:var(--navy2);margin:.6mm 0 .4mm}
-  .bcard .hj{font-size:6pt;font-weight:900;color:var(--navy);margin-bottom:.5mm}
+  /* 사자성어는 따뜻한 빨강·코랄, 속담은 시원한 파랑·하늘 톤 (화면판과 같은 색) */
+  .bcard{--tone:#C0392B;--toneInk:#8E2A1C;--toneBg:#FFF6F1;--toneLine:#EDBBAD;--toneEdge:#E2604A;
+    border:.5pt solid var(--toneLine);border-radius:1mm;padding:1.1mm 1.8mm;background:var(--toneBg)}
+  .bcard.idiom{--tone:#C0392B;--toneInk:#8E2A1C;--toneBg:#FFF6F1;--toneLine:#EDBBAD;--toneEdge:#E2604A}
+  .bcard.proverb{--tone:#2E6FB7;--toneInk:#16466F;--toneBg:#F3F8FF;--toneLine:#BFD8F0;--toneEdge:#4A90E2}
+  .bcard .lb{font-size:5.8pt;font-weight:900;color:#fff;background:var(--tone);border-radius:6pt;padding:.5mm 1.8mm;display:inline-block}
+  .bcard .w{font-family:"Noto Serif KR","Nanum Myeongjo",serif;font-size:10.6pt;font-weight:900;color:var(--toneInk);margin:.6mm 0 .4mm}
+  .bcard .hj{font-size:6pt;font-weight:900;color:var(--toneInk);margin-bottom:.5mm}
   .bcard .hj span{display:inline-block;margin-right:1.8mm}
   .bcard .hj span b{font-size:8pt;margin-right:.5mm}
   .bcard p{font-size:6.2pt;line-height:1.36;margin:0 0 .5mm;word-break:keep-all}
-  .bcard .ex{font-size:6.1pt;line-height:1.34;color:#4A4437;background:#fff;border-left:1.1pt solid #F2B705;padding:.5mm 1.2mm;border-radius:0 .7mm .7mm 0}
+  .bcard .ex{font-size:6.1pt;line-height:1.34;color:#4A4437;background:#fff;border-left:1.1pt solid var(--toneEdge);padding:.5mm 1.2mm;border-radius:0 .7mm .7mm 0}
   .pagefoot{display:flex;justify-content:space-between;gap:3mm;align-items:flex-start;font-size:5pt;line-height:1.3;color:#857E70;font-weight:800;margin-top:1mm}
   .pagefoot .srcs{text-align:right;flex:1}
   .poke{position:absolute;opacity:.95}
@@ -228,7 +232,7 @@
     host.appendChild(cols);
 
     var bot = el('div','bottom');
-    var b1 = el('div','bcard');
+    var b1 = el('div','bcard idiom');
     b1.appendChild(el('span','lb','📜 오늘의 사자성어'));
     b1.appendChild(el('div','w', esc(d.idiom.word)));
     var hj = el('div','hj');
@@ -238,7 +242,7 @@
     b1.appendChild(el('div','ex','예문 · '+esc(d.idiom.example)));
     bot.appendChild(b1);
 
-    var b2 = el('div','bcard');
+    var b2 = el('div','bcard proverb');
     b2.appendChild(el('span','lb','🗣️ 오늘의 속담'));
     b2.appendChild(el('div','w', esc(d.proverb.word)));
     b2.appendChild(el('p',null, esc(d.proverb.mean)));

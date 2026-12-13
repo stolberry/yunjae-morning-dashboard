@@ -113,25 +113,31 @@
   .src{margin-top:8px;font-size:11px;color:#8A8377;font-weight:800}
   .src a{color:#2E6FB7;text-decoration:none;border-bottom:1px solid #BBD4EC}
 
-  /* corner: 사자성어/속담 */
+  /* corner: 사자성어/속담 — 사자성어는 따뜻한 빨강·코랄, 속담은 시원한 파랑·하늘 톤으로 구분 */
   .corner{margin-top:16px;display:grid;grid-template-columns:1.05fr 1fr;gap:16px}
-  .card{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 8px 22px rgba(120,108,72,.09);position:relative}
-  .card .badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:900;color:#fff;background:var(--red);
-    border-radius:999px;padding:5px 11px;letter-spacing:.4px}
-  .card h3{font-family:var(--serif);margin:10px 0 6px;font-size:26px;color:var(--navy2);letter-spacing:-.6px}
+  .card{--tone:#C0392B;--toneInk:#8E2A1C;--toneBg:#FFF6F2;--toneLine:#EEBBAD;--toneWash:#FFEDE6;--toneEdge:#E2604A;
+    background:var(--toneBg);border:2px solid var(--toneLine);border-radius:14px;padding:16px 18px 18px;
+    box-shadow:0 8px 22px rgba(120,108,72,.09);position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;
+    background:linear-gradient(90deg,var(--tone) 0%,var(--toneEdge) 62%,var(--toneWash) 100%)}
+  .card.idiom{--tone:#C0392B;--toneInk:#8E2A1C;--toneBg:#FFF6F2;--toneLine:#EEBBAD;--toneWash:#FFEDE6;--toneEdge:#E2604A}
+  .card.proverb{--tone:#2E6FB7;--toneInk:#16466F;--toneBg:#F3F8FF;--toneLine:#BFD8F0;--toneWash:#E6F1FE;--toneEdge:#4A90E2}
+  .card .badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:900;color:#fff;background:var(--tone);
+    border-radius:999px;padding:5px 11px;letter-spacing:.4px;box-shadow:0 3px 8px rgba(0,0,0,.10)}
+  .card h3{font-family:var(--serif);margin:10px 0 6px;font-size:26px;color:var(--toneInk);letter-spacing:-.6px}
   .hanja{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
-  .hanja span{display:inline-flex;flex-direction:column;align-items:center;background:#F7F2E6;border:1px solid #E6DDC9;border-radius:9px;
-    padding:6px 10px;min-width:56px;font-size:22px;font-weight:900;color:var(--navy)}
+  .hanja span{display:inline-flex;flex-direction:column;align-items:center;background:#fff;border:1px solid var(--toneLine);border-radius:9px;
+    padding:6px 10px;min-width:56px;font-size:22px;font-weight:900;color:var(--toneInk)}
   .hanja span small{font-size:11px;color:#7A6E5C;font-weight:800;margin-top:1px}
   .card p{margin:0 0 8px;font-size:14.5px;line-height:1.7;word-break:keep-all}
-  .card .ex{background:#F7F4EA;border-left:4px solid var(--gold);border-radius:0 8px 8px 0;padding:8px 11px;font-size:14px;color:#4A4437;line-height:1.6}
-  .card .ex b{color:var(--navy)}
+  .card .ex{background:var(--toneWash);border-left:4px solid var(--toneEdge);border-radius:0 8px 8px 0;padding:8px 11px;font-size:14px;color:#4A4437;line-height:1.6}
+  .card .ex b{color:var(--toneInk)}
 
   .foot{margin-top:20px;text-align:center;font-size:11.5px;color:#8A8377;font-weight:800;line-height:1.7}
   .masthead .poke{position:absolute;left:16px;bottom:9px;width:46px;height:46px;object-fit:contain;opacity:.95;pointer-events:none}
   .cheer .buddy{display:flex;align-items:center;gap:2px}
   .cheer .buddy img{width:60px;height:60px;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(120,80,0,.22))}
-  .corner .card .poke{position:absolute;right:16px;top:14px;width:48px;height:48px;object-fit:contain;opacity:.92;pointer-events:none}
+  .corner .card .poke{position:absolute;right:16px;top:20px;width:48px;height:48px;object-fit:contain;opacity:.92;pointer-events:none}
 
   /* ---------- mini dictionary popup ---------- */
   .dict-ov{position:fixed;inset:0;background:rgba(16,42,67,.42);z-index:90;display:none}
@@ -324,7 +330,7 @@
     app.appendChild(grid);
 
     var corner = el('div','corner');
-    var id = el('section','card');
+    var id = el('section','card idiom');
     id.appendChild(el('span','badge','📜 오늘의 사자성어'));
     id.appendChild(el('h3','', esc(d.idiom.word)));
     var hj = el('div','hanja');
@@ -334,7 +340,7 @@
     id.appendChild(el('div','ex','<b>예문</b> · '+esc(d.idiom.example)));
     corner.appendChild(id);
 
-    var pv = el('section','card');
+    var pv = el('section','card proverb');
     var pvPoke = document.createElement('img');
     pvPoke.src = POKE[3]; pvPoke.className = 'poke'; pvPoke.alt = '';
     pv.appendChild(pvPoke);
