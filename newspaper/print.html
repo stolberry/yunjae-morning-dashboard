@@ -171,6 +171,22 @@
     return box;
   }
 
+  function fitToPage(){
+    var cols = document.querySelector('.cols');
+    if(!cols) return;
+    var fs = parseFloat(R.getPropertyValue('--fsb')) || 8;
+    var iw = parseFloat(R.getPropertyValue('--imgw')) || 52;
+    var ih = parseFloat(R.getPropertyValue('--imgh')) || 33;
+    var guard = 0;
+    while(guard++ < 16 && cols.scrollWidth > cols.clientWidth + 1 && fs > 6){
+      fs -= 0.2; iw -= 1.5; ih -= 1;
+      R.setProperty('--fsb', fs.toFixed(1)+'pt');
+      R.setProperty('--imgw', iw.toFixed(1)+'mm');
+      R.setProperty('--imgh', ih.toFixed(1)+'mm');
+    }
+    cols.setAttribute('data-fs', fs.toFixed(1));
+  }
+
   function render(d){
     document.title = d.masthead + ' 인쇄용 · ' + d.date;
     host.innerHTML='';
@@ -244,6 +260,10 @@
       if(p.top)im2.style.top=p.top; if(p.bottom)im2.style.bottom=p.bottom;
       document.getElementById('sheet').appendChild(im2);
     });
+
+    // 지면이 A4 한 장을 넘어 세 번째 단으로 흘러나가면, 기사가 많거나 긴 날이므로
+    // 본문 글씨와 사진을 조금씩 줄여 두 단 안에 들어오게 한다.
+    fitToPage();
 
     var r = document.getElementById('ready');
     r.textContent = '인쇄 준비 완료 · ' + d.date;
