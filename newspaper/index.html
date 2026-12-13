@@ -372,10 +372,9 @@
     return fetch('data/latest.json?ts='+stamp, {cache:'no-store'})
       .then(function(r){ if(!r.ok) throw new Error('latest '+r.status); return r.json(); })
       .then(function(d){
-        // 같은 날짜 파일도 함께 최신으로 맞춰 둠 (매일 새 호 파일 보관용)
-        return fetch('data/'+d.date+'.json?ts='+stamp, {cache:'no-store'})
-          .then(function(r){ return r.ok ? r.json() : d; })
-          .catch(function(){ return d; });
+        // 날짜별 사본은 화면을 그린 뒤 조용히 받아 둠 (그리기를 기다리지 않음)
+        fetch('data/'+d.date+'.json?ts='+stamp, {cache:'no-store'}).catch(function(){});
+        return d;
       });
   }
 
