@@ -191,8 +191,12 @@
   // <w>단어</w> → 미니 사전 버튼
   function bodyHTML(text){
     return esc(text)
-      .replace(/&lt;w&gt;([^<]+)&lt;\/w&gt;/g, function(_, w){ return '<button type="button" class="w" data-w="'+w+'">'+w+'</button>'; })
-      .replace(/&lt;b&gt;([^<]+)&lt;\/b&gt;/g, '<strong>$1</strong>');
+      .replace(/&lt;w&gt;([^&]+)&lt;\/w&gt;/g, function(_, w){ return '<button type="button" class="w" data-w="'+w+'">'+w+'</button>'; })
+      .replace(/&lt;b&gt;([^&]+)&lt;\/b&gt;/g, '<strong>$1</strong>');
+  }
+  function fmtDate(s){
+    var p = String(s).split('-');
+    return Number(p[0]) + '년 ' + Number(p[1]) + '월 ' + Number(p[2]) + '일';
   }
 
   function renderFigure(p){
@@ -273,7 +277,7 @@
     m.appendChild(el('h1','mast', esc(d.masthead)));
     m.appendChild(el('div','mast-en', esc(d.mastheadEn || '')));
     var meta = el('div','mast-meta');
-    meta.innerHTML = '<span>'+d.date.replace(/-/g,'년 ').replace(/ (\d\d)$/,'월 $1일')+'</span><i></i><span>'+esc(d.weekday)+'</span><i></i><span>제 '+d.issue+' 호</span>';
+    meta.innerHTML = '<span>'+fmtDate(d.date)+'</span><i></i><span>'+esc(d.weekday)+'</span><i></i><span>제 '+d.issue+' 호</span>';
     m.appendChild(meta);
     app.appendChild(m);
 
