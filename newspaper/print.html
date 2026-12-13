@@ -10,12 +10,12 @@
   :root{
     --navy:#102a43; --navy2:#162d59; --ink:#111111;
     --paper:#FFFFFF; --line:#B9B2A4; --thin:#DCD6C8; --muted:#5A554C;
-    --fsb:6.8pt;      /* 본문 글자 */
-    --lh:1.42;        /* 줄 간격 */
-    --imgh:13mm;      /* 사진 높이 */
-    --imgw:22mm;      /* 사진 너비 */
-    --title:10.5pt;   /* 기사 제목 */
-    --gap:1.7mm;      /* 기사 사이 여백 */
+    --fsb:8pt;        /* 본문 글자 (기사 4개 기준) */
+    --lh:1.46;        /* 줄 간격 */
+    --imgh:30mm;      /* 사진 높이 */
+    --imgw:46mm;      /* 사진 너비 */
+    --title:12pt;     /* 기사 제목 */
+    --gap:2.4mm;      /* 기사 사이 여백 */
     --pad:7mm 8mm 5mm;
   }
   *{box-sizing:border-box}
@@ -55,10 +55,10 @@
   .art .badge{font-size:6pt;font-weight:900;color:#fff;background:var(--navy);border-radius:6pt;padding:.5mm 1.8mm;letter-spacing:.3pt;flex:none}
   .art h2{font-family:"Noto Serif KR","Nanum Myeongjo",serif;font-size:var(--title);line-height:1.14;letter-spacing:-.35pt;
     color:var(--navy2);margin:.2mm 0 .3mm;font-weight:900}
-  .art .sub{font-size:6.4pt;font-weight:800;color:#6B4E00;line-height:1.26;margin:0 0 .8mm}
-  .art figure{margin:0 0 .9mm;display:flex;gap:1.4mm;align-items:flex-start}
-  .art figure img{width:var(--imgw);height:var(--imgh);object-fit:cover;border-radius:.8mm;border:.4pt solid #CFC8B9;flex:none;display:block}
-  .art figcaption{font-size:5.2pt;line-height:1.3;color:var(--muted);font-weight:700;flex:1}
+  .art .sub{font-size:7.1pt;font-weight:800;color:#6B4E00;line-height:1.28;margin:0 0 .8mm}
+  .art figure{margin:0 0 .9mm;display:flex;gap:1.6mm;align-items:flex-start}
+  .art figure img{width:var(--imgw);height:var(--imgh);object-fit:cover;object-position:center 30%;border-radius:.9mm;border:.4pt solid #CFC8B9;flex:none;display:block;background:#EDEDED}
+  .art figcaption{font-size:5.8pt;line-height:1.32;color:var(--muted);font-weight:700;flex:1}
   .art figcaption b{display:block;margin-top:.3mm;color:#857E70;font-weight:800}
   .art p.tx{font-size:var(--fsb);line-height:var(--lh);margin:0 0 .7mm;letter-spacing:-.1pt;word-break:keep-all}
   .art p.tx u{text-decoration:underline;text-decoration-color:#4A90E2;text-underline-offset:1pt;font-weight:900}
@@ -67,12 +67,12 @@
   /* mini table / chart */
   .x{border:.5pt solid var(--thin);border-radius:.8mm;padding:.9mm 1.3mm;margin:.3mm 0 .6mm;background:#FCFBF6}
   .x .xt{font-size:5.5pt;font-weight:900;color:var(--navy);margin-bottom:.6mm;letter-spacing:-.1pt}
-  table.mt{width:100%;border-collapse:collapse;font-size:5.4pt;line-height:1.26}
+  table.mt{width:100%;border-collapse:collapse;font-size:6.1pt;line-height:1.26}
   table.mt th{background:#EDF2F9;color:var(--navy);font-weight:900;padding:.45mm .7mm;border:.4pt solid #D6E1EF;text-align:left}
   table.mt td{padding:.4mm .7mm;border:.4pt solid #E4DED0;vertical-align:top}
   table.mt td:first-child{font-weight:900;white-space:nowrap}
   ul.tl{list-style:none;margin:0;padding:0}
-  ul.tl li{display:grid;grid-template-columns:23mm 1fr;gap:.8mm;font-size:5.4pt;padding:.28mm 0;border-bottom:.3pt dotted #DDD6C6;line-height:1.24}
+  ul.tl li{display:grid;grid-template-columns:24mm 1fr;gap:.8mm;font-size:6.1pt;padding:.3mm 0;border-bottom:.3pt dotted #DDD6C6;line-height:1.26}
   ul.tl li:last-child{border-bottom:0}
   ul.tl b{color:var(--navy);font-weight:900}
   .xb{display:grid;grid-template-columns:13mm 1fr 12mm;gap:.9mm;align-items:center;font-size:5.4pt;font-weight:900;margin-bottom:.5mm}
@@ -110,9 +110,9 @@
   var POKE = ['../assets/charizard-6.png','../assets/solgaleo-791.png','../assets/lunala-792.png','../assets/snorlax-143.png'];
   var host = document.getElementById('paperBody');
   // 인쇄용에서 표·그래프를 넣을 기사 (지면이 A4 한 장이라 세 개만)
-  var EXTRA_OK = { oil:1, history:1, sports:1 };
-  // 지면에서 어느 단에 놓을지 (두 단 높이를 고르게)
-  var COL = { g20:1, oil:1, history:1, expo:2, sports:2, science:2 };
+  var EXTRA_OK = { expo:1, sports:1, science:1 };
+  // 지면에서 어느 단에 놓을지 (기사 4개 = 한 단에 2개씩, 두 단 높이를 고르게)
+  var COL = { g20:1, expo:1, sports:2, science:2 };
 
   var q = new URLSearchParams(location.search);           // 맞춤 조절용(인쇄 검수)
   var R = document.documentElement.style;
