@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>윤재 어린이 일간신문 · 인쇄용(A4)</title>
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  :root{
+    --navy:#102a43; --navy2:#162d59; --ink:#111111;
+    --paper:#FFFFFF; --line:#B9B2A4; --thin:#DCD6C8; --muted:#5A554C;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#E9E5DA;color:var(--ink);
+    font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","NanumGothic",sans-serif;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .sheet{
+    width:210mm;height:297mm;padding:8mm 9mm 6mm;background:var(--paper);
+    display:flex;flex-direction:column;overflow:hidden;margin:0 auto;
+  }
+  /* ---------- masthead ---------- */
+  .m-top{display:flex;justify-content:space-between;align-items:flex-end;font-size:7pt;font-weight:800;color:var(--muted);letter-spacing:.4pt}
+  .m-rule{height:1.6pt;background:var(--navy);margin:1.6mm 0 1.2mm;border-radius:1pt}
+  .m-title{font-family:"Noto Serif KR","Nanum Myeongjo",serif;text-align:center;font-size:27pt;line-height:1.02;
+    letter-spacing:-.4pt;color:var(--navy2);font-weight:900;margin:0}
+  .m-en{text-align:center;font-size:5.4pt;letter-spacing:2.4pt;color:#7A7468;font-weight:800;margin-top:1mm}
+  .m-meta{display:flex;justify-content:center;gap:3mm;align-items:center;font-size:8.6pt;font-weight:900;margin-top:1.4mm;color:var(--ink)}
+  .m-meta i{width:.4mm;height:3mm;background:var(--thin);display:inline-block;font-style:normal}
+  .m-rule2{height:.7pt;background:var(--navy);margin:1.6mm 0 0}
+
+  /* ---------- cheer strip ---------- */
+  .cheer{display:flex;align-items:center;gap:2.5mm;margin-top:2mm;padding:1.6mm 2.4mm;border:.5pt solid #E4C86A;
+    background:#FFF8DC;border-radius:1.4mm}
+  .cheer img{width:9mm;height:9mm;object-fit:contain;flex:none}
+  .cheer .txt{font-size:7.6pt;font-weight:900;line-height:1.42;color:#4A3200;letter-spacing:-.2pt}
+  .cheer .txt b{color:var(--navy);font-weight:900}
+  .cheer .txt .mi{display:block;margin-top:.5mm;font-weight:800;color:#5C3A00}
+
+  /* ---------- columns ---------- */
+  .cols{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:4.6mm;margin-top:2.4mm;min-height:0}
+  .col{display:flex;flex-direction:column;gap:2.2mm;min-height:0}
+  .col + .col{border-left:.5pt solid var(--thin);padding-left:4.6mm;margin-left:-.6mm}
+
+  .art{border-bottom:.6pt solid var(--thin);padding-bottom:1.8mm}
+  .art:last-child{border-bottom:0;padding-bottom:0}
+  .art .hd{display:flex;align-items:center;gap:1.4mm;margin-bottom:.7mm}
+  .art .badge{font-size:6.4pt;font-weight:900;color:#fff;background:var(--navy);border-radius:6pt;padding:.7mm 2mm;letter-spacing:.3pt;flex:none}
+  .art h2{font-family:"Noto Serif KR","Nanum Myeongjo",serif;font-size:11.6pt;line-height:1.16;letter-spacing:-.4pt;
+    color:var(--navy2);margin:.3mm 0 .4mm;font-weight:900}
+  .art .sub{font-size:6.9pt;font-weight:800;color:#6B4E00;line-height:1.3;margin:0 0 1mm}
+  .art figure{margin:0 0 1.2mm;display:flex;gap:1.6mm;align-items:flex-start}
+  .art figure img{width:31mm;height:20mm;object-fit:cover;border-radius:1mm;border:.4pt solid #CFC8B9;flex:none;display:block}
+  .art figcaption{font-size:5.5pt;line-height:1.34;color:var(--muted);font-weight:700;flex:1}
+  .art figcaption b{display:block;margin-top:.5mm;color:#857E70;font-weight:800}
+  .art p.tx{font-size:7.35pt;line-height:1.52;margin:0 0 .9mm;letter-spacing:-.14pt;word-break:keep-all}
+  .art p.tx u{text-decoration:underline;text-decoration-color:#4A90E2;text-underline-offset:1.2pt;font-weight:900}
+  .art p.tx strong{font-weight:900}
+
+  /* mini table / chart */
+  .x{border:.5pt solid var(--thin);border-radius:1mm;padding:1.2mm 1.6mm;margin:.4mm 0 .8mm;background:#FCFBF6}
+  .x .xt{font-size:5.8pt;font-weight:900;color:var(--navy);margin-bottom:.8mm;letter-spacing:-.1pt}
+  table.mt{width:100%;border-collapse:collapse;font-size:5.7pt;line-height:1.3}
+  table.mt th{background:#EDF2F9;color:var(--navy);font-weight:900;padding:.6mm .8mm;border:.4pt solid #D6E1EF;text-align:left}
+  table.mt td{padding:.55mm .8mm;border:.4pt solid #E4DED0;vertical-align:top}
+  table.mt td:first-child{font-weight:900;white-space:nowrap}
+  ul.tl{list-style:none;margin:0;padding:0}
+  ul.tl li{display:grid;grid-template-columns:25mm 1fr;gap:1mm;font-size:5.7pt;padding:.35mm 0;border-bottom:.3pt dotted #DDD6C6;line-height:1.28}
+  ul.tl li:last-child{border-bottom:0}
+  ul.tl b{color:var(--navy);font-weight:900}
+  .xb{display:grid;grid-template-columns:14mm 1fr 13mm;gap:1mm;align-items:center;font-size:5.7pt;font-weight:900;margin-bottom:.7mm}
+  .xb .tr{height:2.6mm;background:#EFEADD;border-radius:.6mm;position:relative;overflow:hidden}
+  .xb .fl{position:absolute;left:0;top:0;bottom:0;background:var(--navy);border-radius:.6mm}
+  .xb .nm{text-align:right;font-variant-numeric:tabular-nums}
+  .xc{font-size:5.1pt;color:#857E70;font-weight:800;margin-top:.6mm}
+  .src{font-size:5pt;color:#8A8377;font-weight:800;margin-top:.4mm}
+
+  /* ---------- bottom corner ---------- */
+  .bottom{display:grid;grid-template-columns:1.02fr .98fr;gap:3mm;margin-top:1.8mm;border-top:1pt solid var(--navy);padding-top:1.8mm}
+  .bcard{border:.5pt solid var(--thin);border-radius:1.2mm;padding:1.5mm 2.2mm;background:#FFFBEE}
+  .bcard .lb{font-size:6.2pt;font-weight:900;color:#fff;background:#B3261E;border-radius:6pt;padding:.6mm 2mm;display:inline-block}
+  .bcard .w{font-family:"Noto Serif KR","Nanum Myeongjo",serif;font-size:12pt;font-weight:900;color:var(--navy2);margin:1mm 0 .6mm}
+  .bcard .hj{font-size:6.4pt;font-weight:900;color:var(--navy);margin-bottom:.8mm}
+  .bcard .hj span{display:inline-block;margin-right:2.2mm}
+  .bcard .hj span b{font-size:8.6pt;margin-right:.6mm}
+  .bcard p{font-size:6.6pt;line-height:1.42;margin:0 0 .7mm;word-break:keep-all}
+  .bcard .ex{font-size:6.5pt;line-height:1.4;color:#4A4437;background:#fff;border-left:1.2pt solid #F2B705;padding:.7mm 1.4mm;border-radius:0 .8mm .8mm 0}
+  .pagefoot{display:flex;justify-content:space-between;align-items:center;font-size:5.2pt;color:#8A8377;font-weight:800;margin-top:1.4mm}
+  .poke{position:absolute;opacity:.95}
+  .ready{position:absolute;left:-9999px;top:0}
+  @media screen{ body{padding:10mm 0} }
+</style>
+</head>
+<body>
+<div class="sheet" id="sheet">
+  <div id="paperBody" style="display:flex;flex-direction:column;height:100%">
+    <div class="ready" id="ready">인쇄 준비 중…</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var POKE = ['../assets/charizard-6.png','../assets/solgaleo-791.png','../assets/lunala-792.png','../assets/snorlax-143.png'];
+  var host = document.getElementById('paperBody');
+  function el(t,c,h){var d=document.createElement(t); if(c)d.className=c; if(h!=null)d.innerHTML=h; return d;}
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function tx(t){
+    return esc(t)
+      .replace(/&lt;w&gt;([^<]+)&lt;\/w&gt;/g,'<u>$1</u>')
+      .replace(/&lt;b&gt;([^<]+)&lt;\/b&gt;/g,'<strong>$1</strong>');
+  }
+  function extra(x){
+    if(!x) return null;
+    var box = el('div','x'); if(x.title) box.appendChild(el('div','xt', esc('▎'+x.title)));
+    if(x.type==='bars'){
+      var max = x.max || Math.max.apply(null, x.bars.map(function(b){return b.value;}));
+      var min = Math.min.apply(null, x.bars.map(function(b){return b.value;}));
+      var lo = min - (max-min)*0.6;
+      x.bars.forEach(function(b){
+        var row = el('div','xb');
+        row.appendChild(el('span',null,esc(b.label)));
+        var tr = el('div','tr'); var fl = el('div','fl');
+        fl.style.width = Math.max(6,Math.round((b.value-lo)/(max-lo)*100)) + '%';
+        tr.appendChild(fl); row.appendChild(tr);
+        row.appendChild(el('span','nm', b.value.toLocaleString('ko-KR')));
+        box.appendChild(row);
+      });
+    } else if(x.type==='table'){
+      var t=el('table','mt'); var th=el('thead'); var tr=el('tr');
+      x.head.forEach(function(h){tr.appendChild(el('th',null,esc(h)));}); th.appendChild(tr); t.appendChild(th);
+      var tb=el('tbody');
+      x.rows.forEach(function(r){var q=el('tr'); r.forEach(function(c){q.appendChild(el('td',null,esc(c)));}); tb.appendChild(q);});
+      t.appendChild(tb); box.appendChild(t);
+    } else if(x.type==='timeline'){
+      var ul=el('ul','tl');
+      x.rows.forEach(function(r){var li=el('li'); li.appendChild(el('b',null,esc(r[0]))); li.appendChild(el('span',null,esc(r[1]))); ul.appendChild(li);});
+      box.appendChild(ul);
+    } else if(x.type==='medals'){
+      var t2=el('table','mt'); var th2=el('thead'); var tr2=el('tr');
+      ['','개수','종목'].forEach(function(h){tr2.appendChild(el('th',null,esc(h)));}); th2.appendChild(tr2); t2.appendChild(th2);
+      var tb2=el('tbody');
+      x.rows.forEach(function(r){var q=el('tr'); q.appendChild(el('td',null,esc(r[0]))); q.appendChild(el('td',null,esc(r[1])+'개')); q.appendChild(el('td',null,esc(r[2]))); tb2.appendChild(q);});
+      t2.appendChild(tb2); box.appendChild(t2);
+    }
+    if(x.caption) box.appendChild(el('div','xc',esc(x.caption)));
+    return box;
+  }
+
+  function render(d){
+    document.title = d.masthead + ' 인쇄용 · ' + d.date;
+    host.innerHTML='';
+
+    // masthead
+    var top = el('div','m-top');
+    top.innerHTML = '<span>제 '+d.issue+' 호</span><span>어린이를 위한 오늘의 뉴스</span><span>'+d.date.replace(/-/g,'.')+'</span>';
+    host.appendChild(top);
+    host.appendChild(el('div','m-rule'));
+    host.appendChild(el('h1','m-title', esc(d.masthead)));
+    host.appendChild(el('div','m-en', esc(d.mastheadEn||'')));
+    var meta = el('div','m-meta');
+    meta.innerHTML = '<span>'+d.date.replace(/-/g,'년 ').replace(/ (\d\d)$/,'월 $1일')+'</span><i></i><span>'+esc(d.weekday)+'</span><i></i><span>제 '+d.issue+' 호</span>';
+    host.appendChild(meta);
+    host.appendChild(el('div','m-rule2'));
+
+    // cheer
+    var ch = el('div','cheer');
+    var im = document.createElement('img'); im.src=POKE[0]; im.alt='';
+    ch.appendChild(im);
+    ch.appendChild(el('div','txt','<b>응원 한 마디</b> · '+esc(d.cheer)+'<span class="mi">🎯 '+esc(d.mission.replace(/^오늘의 작은 미션 — /,''))+'</span>'));
+    host.appendChild(ch);
+
+    // columns
+    var cols = el('div','cols');
+    var c1 = el('div','col'), c2 = el('div','col');
+    d.articles.forEach(function(a,i){
+      var card = el('article','art');
+      var hd = el('div','hd'); hd.appendChild(el('span','badge', esc(a.emoji+' '+a.field)));
+      card.appendChild(hd);
+      card.appendChild(el('h2',null, esc(a.title)));
+      card.appendChild(el('p','sub', esc(a.sub)));
+      if(a.photo){
+        var f = el('figure');
+        var img = document.createElement('img'); img.src=a.photo.src; img.alt='';
+        f.appendChild(img);
+        f.appendChild(el('figcaption', null, esc(a.photo.caption||'')+(a.photo.credit?'<b>'+esc(a.photo.credit)+'</b>':'')));
+        card.appendChild(f);
+      }
+      a.body.forEach(function(t){ card.appendChild(el('p','tx', tx(t))); });
+      var x = extra(a.extra); if(x) card.appendChild(x);
+      (i < 3 ? c1 : c2).appendChild(card);
+    });
+    cols.appendChild(c1); cols.appendChild(c2);
+    host.appendChild(cols);
+
+    // bottom corner
+    var bot = el('div','bottom');
+    var b1 = el('div','bcard');
+    b1.appendChild(el('span','lb','📜 오늘의 사자성어'));
+    b1.appendChild(el('div','w', esc(d.idiom.word)));
+    var hj = el('div','hj');
+    d.idiom.parts.forEach(function(p){ hj.appendChild(el('span',null,'<b>'+esc(p[0])+'</b>'+esc(p[1]))); });
+    b1.appendChild(hj);
+    b1.appendChild(el('p',null, esc(d.idiom.mean)));
+    b1.appendChild(el('div','ex','예문 · '+esc(d.idiom.example)));
+    bot.appendChild(b1);
+
+    var b2 = el('div','bcard');
+    b2.appendChild(el('span','lb','🗣️ 오늘의 속담'));
+    b2.appendChild(el('div','w', esc(d.proverb.word)));
+    b2.appendChild(el('p',null, esc(d.proverb.mean)));
+    b2.appendChild(el('div','ex','예문 · '+esc(d.proverb.example)));
+    bot.appendChild(b2);
+    host.appendChild(bot);
+
+    var pf = el('div','pagefoot');
+    pf.innerHTML = '<span>윤재 어린이 일간신문 · 제'+d.issue+'호 · '+d.date+'</span><span>사진은 실제 뉴스 보도 사진이며 출처를 밝혔습니다 · 출처는 각 기사 아래</span>';
+    host.appendChild(pf);
+
+    // 페이지 여백 포켓몬
+    [ {i:1,right:'2mm',top:'58mm',w:'13mm'}, {i:3,left:'1.6mm',bottom:'52mm',w:'12mm'} ].forEach(function(p){
+      var im2 = document.createElement('img'); im2.src=POKE[p.i]; im2.className='poke';
+      im2.style.width=p.w; if(p.right)im2.style.right=p.right; if(p.left)im2.style.left=p.left;
+      if(p.top)im2.style.top=p.top; if(p.bottom)im2.style.bottom=p.bottom;
+      document.getElementById('sheet').appendChild(im2);
+    });
+
+    var r = document.getElementById('ready');
+    r.textContent = '인쇄 준비 완료 · ' + d.date;
+    r.setAttribute('data-done','1');
+  }
+
+  fetch('data/latest.json?ts='+Date.now(), {cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw new Error('latest '+r.status); return r.json(); })
+    .then(render)
+    .catch(function(e){ document.getElementById('ready').textContent = '불러오기 실패: '+e.message; });
+})();
+</script>
+</body>
+</html>

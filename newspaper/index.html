@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#102a43">
+<meta name="description" content="윤재 어린이 일간신문 — 매일 새 호가 올라오는 어린이 신문">
+<title>윤재 어린이 일간신문</title>
+<link rel="icon" href="../assets/icon-512.png">
+<style>
+  :root{
+    --navy:#102a43; --navy2:#162d59; --ink:#111111;
+    --paper:#FFFDF7; --line:#D9D2C4; --line2:#EFE9DC;
+    --red:#B3261E; --gold:#F2B705; --muted:#6B6459;
+    --serif:"Nanum Myeongjo","Noto Serif KR","Apple SD Gothic Neo",serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 520px at 8% -8%, #FFF6D8 0%, rgba(255,246,216,0) 60%),
+      radial-gradient(820px 480px at 102% 0%, #E6F0FF 0%, rgba(230,240,255,0) 58%),
+      #F3EFE4;
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  button{font-family:inherit;cursor:pointer;background:none;border:0;padding:0;color:inherit}
+  a{color:inherit}
+
+  /* ---------- top bar ---------- */
+  .topbar{position:sticky;top:0;z-index:40;background:rgba(255,253,247,.95);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:2px solid var(--line)}
+  .topbar-in{max-width:1460px;margin:0 auto;padding:8px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .home-btn{display:inline-flex;align-items:center;gap:7px;font-weight:900;font-size:15px;
+    background:#fff;border:2px solid #E4DCCB;border-radius:999px;padding:9px 16px;min-height:44px;color:var(--navy);
+    text-decoration:none;box-shadow:0 3px 10px rgba(120,108,72,.10);transition:transform .12s}
+  .home-btn:active{transform:scale(.96)}
+  .topbar .spacer{flex:1}
+  .topbar .today{font-size:13.5px;font-weight:800;color:var(--muted);letter-spacing:-.2px}
+  .print-btn{display:inline-flex;align-items:center;gap:6px;font-weight:900;font-size:14px;background:var(--navy);color:#fff;
+    border-radius:999px;padding:10px 16px;min-height:44px;text-decoration:none}
+
+  .wrap{max-width:1460px;margin:0 auto;padding:18px 20px 60px}
+
+  /* ---------- masthead ---------- */
+  .masthead{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:16px 22px 14px;
+    box-shadow:0 10px 26px rgba(120,108,72,.10);position:relative;overflow:hidden}
+  .masthead::before{content:"";position:absolute;inset:6px;border:1px solid var(--line2);border-radius:10px;pointer-events:none}
+  .mast-top{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;font-weight:800;color:var(--muted);letter-spacing:1.2px}
+  .mast-rule{height:3px;background:var(--navy);margin:8px 0 10px;border-radius:2px}
+  h1.mast{font-family:var(--serif);margin:0;text-align:center;font-size:44px;line-height:1.06;letter-spacing:-1px;color:var(--navy2);font-weight:900}
+  .mast-en{text-align:center;font-size:11.5px;letter-spacing:3.4px;color:#8A8377;font-weight:800;margin-top:6px}
+  .mast-meta{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px;font-size:14.5px;font-weight:900;color:var(--ink);flex-wrap:wrap}
+  .mast-meta i{display:inline-block;width:1px;height:13px;background:var(--line);font-style:normal}
+
+  /* ---------- cheer banner ---------- */
+  .cheer{margin-top:14px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;
+    background:linear-gradient(120deg,#FFF7D6 0%,#FFE9A8 46%,#FFD86B 100%);
+    border:2px solid #F0C33C;border-radius:16px;padding:14px 18px;box-shadow:0 10px 24px rgba(240,195,60,.26);position:relative;overflow:hidden}
+  .cheer .line1{font-size:19px;font-weight:900;color:#4A2C00;letter-spacing:-.5px;display:flex;align-items:center;gap:8px}
+  .cheer .line2{margin-top:7px;font-size:15px;font-weight:800;color:#5C3A00;background:rgba(255,255,255,.62);
+    border-radius:10px;padding:8px 12px;display:inline-block;line-height:1.4}
+  .cheer img{width:86px;height:86px;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(120,80,0,.25))}
+
+  /* ---------- grid ---------- */
+  .grid{margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+  .art{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:16px 18px 14px;position:relative;
+    box-shadow:0 8px 22px rgba(120,108,72,.09)}
+  .art .badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:900;color:#fff;background:var(--navy);
+    border-radius:999px;padding:5px 11px;letter-spacing:.4px}
+  .art h2{font-family:var(--serif);margin:9px 0 3px;font-size:24px;line-height:1.22;letter-spacing:-.7px;color:var(--navy2);font-weight:900}
+  .art .sub{margin:0 0 10px;font-size:13.5px;font-weight:800;color:#7A5B00;line-height:1.35}
+  .art figure{margin:0 0 11px}
+  .art figure img{width:100%;height:132px;object-fit:cover;border-radius:9px;border:1px solid var(--line);display:block;background:#EEE9DD}
+  .art figcaption{font-size:11.5px;color:#6B6459;line-height:1.45;margin-top:5px}
+  .art figcaption b{color:#3F3A33}
+  .art p{margin:0 0 9px;font-size:15px;line-height:1.72;letter-spacing:-.24px;word-break:keep-all}
+  .art p:last-child{margin-bottom:4px}
+  .art strong{font-weight:900}
+  /* 미니 사전 단어 */
+  .w{display:inline;font-weight:900;color:#0B4C8C;background:linear-gradient(transparent 62%, #CFE6FF 62%);
+    border-bottom:2px dotted #4A90E2;padding:0 1px;line-height:inherit;cursor:pointer;font-size:inherit}
+  .w::after{content:"📖";font-size:.72em;vertical-align:super;margin-left:1px;opacity:.85}
+  .w:active{background:#CFE6FF}
+
+  /* extras */
+  .extra{margin:12px 0 10px;border-top:1px dashed var(--line);padding-top:11px}
+  .extra .xcap{font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:8px}
+  .bars{display:flex;flex-direction:column;gap:7px}
+  .bar-row{display:grid;grid-template-columns:60px 1fr 62px;align-items:center;gap:8px;font-size:12.5px;font-weight:900}
+  .bar-track{background:#F0EBDF;border-radius:6px;height:20px;position:relative;overflow:hidden}
+  .bar-fill{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#2E6FB7,#102a43);border-radius:6px}
+  .bar-row .val{text-align:right;font-variant-numeric:tabular-nums}
+  table.mini{width:100%;border-collapse:collapse;font-size:12.5px}
+  table.mini th{background:#EEF3FA;color:var(--navy);font-weight:900;padding:6px 7px;border:1px solid #D8E3F1;text-align:left}
+  table.mini td{padding:6px 7px;border:1px solid #E6E0D2;line-height:1.4;vertical-align:top}
+  table.mini td:first-child{font-weight:900;color:#3F3A33;white-space:nowrap}
+  ul.tl{list-style:none;margin:0;padding:0}
+  ul.tl li{display:grid;grid-template-columns:104px 1fr;gap:8px;font-size:12.5px;padding:5px 0;border-bottom:1px dotted #E6E0D2;line-height:1.4}
+  ul.tl li:last-child{border-bottom:0}
+  ul.tl b{color:var(--navy);font-variant-numeric:tabular-nums}
+  .medals{width:100%;border-collapse:collapse;font-size:13px}
+  .medals th{font-size:11.5px;color:var(--muted);font-weight:900;text-align:left;padding:0 6px 5px;border-bottom:1px solid var(--line)}
+  .medals td{padding:6px;border-bottom:1px dotted #E6E0D2;font-weight:800}
+  .medals td:first-child{font-size:15px;width:34px;text-align:center}
+  .medals tr:nth-child(1) td:first-child{color:#C9A200}
+  .medals tr:nth-child(2) td:first-child{color:#8A8A8A}
+  .medals tr:nth-child(3) td:first-child{color:#A9743D}
+  .src{margin-top:8px;font-size:11px;color:#8A8377;font-weight:800}
+  .src a{color:#2E6FB7;text-decoration:none;border-bottom:1px solid #BBD4EC}
+
+  /* corner: 사자성어/속담 */
+  .corner{margin-top:16px;display:grid;grid-template-columns:1.05fr 1fr;gap:16px}
+  .card{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 8px 22px rgba(120,108,72,.09);position:relative}
+  .card .badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:900;color:#fff;background:var(--red);
+    border-radius:999px;padding:5px 11px;letter-spacing:.4px}
+  .card h3{font-family:var(--serif);margin:10px 0 6px;font-size:26px;color:var(--navy2);letter-spacing:-.6px}
+  .hanja{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
+  .hanja span{display:inline-flex;flex-direction:column;align-items:center;background:#F7F2E6;border:1px solid #E6DDC9;border-radius:9px;
+    padding:6px 10px;min-width:56px;font-size:22px;font-weight:900;color:var(--navy)}
+  .hanja span small{font-size:11px;color:#7A6E5C;font-weight:800;margin-top:1px}
+  .card p{margin:0 0 8px;font-size:14.5px;line-height:1.7;word-break:keep-all}
+  .card .ex{background:#F7F4EA;border-left:4px solid var(--gold);border-radius:0 8px 8px 0;padding:8px 11px;font-size:14px;color:#4A4437;line-height:1.6}
+  .card .ex b{color:var(--navy)}
+
+  .foot{margin-top:20px;text-align:center;font-size:11.5px;color:#8A8377;font-weight:800;line-height:1.7}
+  .poke-float{position:fixed;pointer-events:none;opacity:.9;z-index:5;filter:drop-shadow(0 6px 12px rgba(0,0,0,.12))}
+
+  /* ---------- mini dictionary popup ---------- */
+  .dict-ov{position:fixed;inset:0;background:rgba(16,42,67,.42);z-index:90;display:none}
+  .dict-ov.on{display:block}
+  .dict{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);width:min(560px,calc(100vw - 40px));z-index:91;
+    background:#fff;border-radius:20px;padding:18px 20px 16px;box-shadow:0 24px 50px rgba(0,0,0,.3);display:none;border:2px solid var(--line)}
+  .dict.on{display:block;animation:pop .18s ease-out}
+  @keyframes pop{from{transform:translateX(-50%) translateY(12px);opacity:.4}to{transform:translateX(-50%) translateY(0);opacity:1}}
+  .dict-h{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+  .dict-h b{font-size:22px;font-weight:900;color:var(--navy);letter-spacing:-.5px}
+  .dict-h .tag{font-size:11.5px;font-weight:900;color:#fff;background:#4A90E2;border-radius:999px;padding:4px 9px}
+  .dict-h .x{margin-left:auto;width:36px;height:36px;border-radius:50%;background:#F3EEE1;font-size:18px;font-weight:900;color:#6B6459;display:grid;place-items:center}
+  .dict p{margin:0 0 12px;font-size:15.5px;line-height:1.65;color:#22201C;word-break:keep-all}
+  .dict .link{display:flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;font-weight:900;font-size:14.5px;
+    color:#fff;background:var(--navy);border-radius:12px;padding:12px;min-height:48px}
+  .loading{padding:80px 0;text-align:center;font-size:16px;font-weight:800;color:#8A8377}
+
+  @media (max-width:1180px){
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    h1.mast{font-size:36px}
+    .corner{grid-template-columns:1fr}
+  }
+  @media (max-width:760px){
+    .grid{grid-template-columns:1fr}
+    h1.mast{font-size:29px}
+    .cheer{grid-template-columns:1fr}
+    .cheer img{display:none}
+    .wrap{padding:12px 12px 50px}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="home-btn" href="../index.html">🏠 루틴으로 돌아가기</a>
+    <div class="spacer"></div>
+    <div class="today" id="todayLabel">📰 오늘의 신문</div>
+    <a class="print-btn" href="print.html" target="_blank" rel="noopener">🖨️ A4 인쇄용</a>
+  </div>
+</header>
+
+<div class="wrap" id="app">
+  <div class="loading">오늘의 신문을 불러오고 있어요…</div>
+</div>
+
+<div class="dict-ov" id="dictOv"></div>
+<div class="dict" id="dict" role="dialog" aria-modal="true" aria-labelledby="dictWord">
+  <div class="dict-h"><span class="tag">📖 미니 사전</span><b id="dictWord"></b><button class="x" id="dictClose" type="button" aria-label="닫기">✕</button></div>
+  <p id="dictMean"></p>
+  <a class="link" id="dictLink" href="#" target="_blank" rel="noopener">국어사전에서 더 보기 →</a>
+</div>
+
+<script>
+(function(){
+  var POKE = ['../assets/charizard-6.png','../assets/solgaleo-791.png','../assets/lunala-792.png','../assets/snorlax-143.png'];
+  var app = document.getElementById('app');
+
+  function el(tag, cls, html){ var d=document.createElement(tag); if(cls) d.className=cls; if(html!=null) d.innerHTML=html; return d; }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  // <w>단어</w> → 미니 사전 버튼
+  function bodyHTML(text){
+    return esc(text)
+      .replace(/&lt;w&gt;([^<]+)&lt;\/w&gt;/g, function(_, w){ return '<button type="button" class="w" data-w="'+w+'">'+w+'</button>'; })
+      .replace(/&lt;b&gt;([^<]+)&lt;\/b&gt;/g, '<strong>$1</strong>');
+  }
+
+  function renderFigure(p){
+    var f = el('figure');
+    var img = document.createElement('img');
+    img.src = p.src; img.alt = p.caption || ''; img.loading = 'lazy';
+    var cap = el('figcaption', null, esc(p.caption || '') + (p.credit ? ' <b>'+esc(p.credit)+'</b>' : ''));
+    f.appendChild(img); f.appendChild(cap);
+    return f;
+  }
+
+  function renderExtra(x){
+    if(!x) return null;
+    var box = el('div','extra');
+    if(x.title) box.appendChild(el('div','xcap', esc(x.title)));
+    if(x.type === 'bars'){
+      box.appendChild(el('div','xcap','↔ 막대가 길수록 값이 커요'));
+      var wrap = el('div','bars');
+      x.bars.forEach(function(b){
+        var row = el('div','bar-row');
+        row.appendChild(el('span',null,esc(b.label)));
+        var tr = el('div','bar-track');
+        var fill = el('div','bar-fill');
+        fill.style.width = Math.max(2, Math.round(b.value / x.max * 100)) + '%';
+        tr.appendChild(fill);
+        row.appendChild(tr);
+        row.appendChild(el('span','val', b.value.toLocaleString('ko-KR')));
+        wrap.appendChild(row);
+      });
+      box.appendChild(wrap);
+    } else if(x.type === 'table'){
+      var t = el('table','mini');
+      var thead = el('thead'); var trh = el('tr');
+      x.head.forEach(function(h){ trh.appendChild(el('th',null,esc(h))); });
+      thead.appendChild(trh); t.appendChild(thead);
+      var tb = el('tbody');
+      x.rows.forEach(function(r){
+        var tr = el('tr');
+        r.forEach(function(c){ tr.appendChild(el('td',null,esc(c))); });
+        tb.appendChild(tr);
+      });
+      t.appendChild(tb); box.appendChild(t);
+    } else if(x.type === 'timeline'){
+      var ul = el('ul','tl');
+      x.rows.forEach(function(r){
+        var li = el('li');
+        li.appendChild(el('b',null,esc(r[0])));
+        li.appendChild(el('span',null,esc(r[1])));
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+    } else if(x.type === 'medals'){
+      var t2 = el('table','medals');
+      var th = el('thead'); var trh2 = el('tr');
+      ['','개수','종목'].forEach(function(h){ trh2.appendChild(el('th',null,esc(h))); });
+      th.appendChild(trh2); t2.appendChild(th);
+      var tb2 = el('tbody');
+      x.rows.forEach(function(r){
+        var tr = el('tr');
+        tr.appendChild(el('td',null,esc(r[0])));
+        tr.appendChild(el('td',null,esc(r[1])+'개'));
+        tr.appendChild(el('td',null,esc(r[2])));
+        tb2.appendChild(tr);
+      });
+      t2.appendChild(tb2); box.appendChild(t2);
+    }
+    if(x.caption) box.appendChild(el('div','xcap', esc(x.caption)));
+    return box;
+  }
+
+  function render(d){
+    document.title = d.masthead + ' · ' + d.date;
+    app.innerHTML = '';
+
+    var m = el('section','masthead');
+    m.appendChild(el('div','mast-top','<span>제 '+d.issue+' 호</span><span>어린이를 위한 오늘의 뉴스</span><span>'+d.date.replace(/-/g,'.')+'</span>'));
+    m.appendChild(el('div','mast-rule'));
+    m.appendChild(el('h1','mast', esc(d.masthead)));
+    m.appendChild(el('div','mast-en', esc(d.mastheadEn || '')));
+    var meta = el('div','mast-meta');
+    meta.innerHTML = '<span>'+d.date.replace(/-/g,'년 ').replace(/ (\d\d)$/,'월 $1일')+'</span><i></i><span>'+esc(d.weekday)+'</span><i></i><span>제 '+d.issue+' 호</span>';
+    m.appendChild(meta);
+    app.appendChild(m);
+
+    var cheer = el('section','cheer');
+    var left = el('div');
+    left.appendChild(el('div','line1','⚡ 윤재야, 응원 한 마디'));
+    left.appendChild(el('div','line2', esc(d.cheer)));
+    left.appendChild(el('div','line2','🎯 '+esc(d.mission)));
+    cheer.appendChild(left);
+    var cimg = document.createElement('img'); cimg.src = POKE[0]; cimg.alt='리자몽';
+    cheer.appendChild(cimg);
+    app.appendChild(cheer);
+
+    var grid = el('div','grid');
+    d.articles.forEach(function(a, i){
+      var card = el('article','art');
+      card.appendChild(el('span','badge', esc(a.emoji+' '+a.field)));
+      card.appendChild(el('h2', null, esc(a.title)));
+      card.appendChild(el('p','sub', esc(a.sub)));
+      if(a.photo) card.appendChild(renderFigure(a.photo));
+      a.body.forEach(function(t){ card.appendChild(el('p', null, bodyHTML(t))); });
+      var x = renderExtra(a.extra); if(x) card.appendChild(x);
+      if(a.source) card.appendChild(el('div','src','출처: <a href="'+esc(a.source.url)+'" target="_blank" rel="noopener">'+esc(a.source.name)+'</a>'));
+      grid.appendChild(card);
+    });
+    app.appendChild(grid);
+
+    var corner = el('div','corner');
+    var id = el('section','card');
+    id.appendChild(el('span','badge','📜 오늘의 사자성어'));
+    id.appendChild(el('h3','', esc(d.idiom.word)));
+    var hj = el('div','hanja');
+    d.idiom.parts.forEach(function(p){ hj.appendChild(el('span',null, esc(p[0])+'<small>'+esc(p[1])+'</small>')); });
+    id.appendChild(hj);
+    id.appendChild(el('p',null, esc(d.idiom.mean)));
+    id.appendChild(el('div','ex','<b>예문</b> · '+esc(d.idiom.example)));
+    corner.appendChild(id);
+
+    var pv = el('section','card');
+    pv.appendChild(el('span','badge','🗣️ 오늘의 속담'));
+    pv.appendChild(el('h3','', esc(d.proverb.word)));
+    pv.appendChild(el('p',null, esc(d.proverb.mean)));
+    pv.appendChild(el('div','ex','<b>예문</b> · '+esc(d.proverb.example)));
+    corner.appendChild(pv);
+    app.appendChild(corner);
+
+    app.appendChild(el('div','foot',
+      '윤재 어린이 일간신문 · 제'+d.issue+'호 ('+d.date+')<br>'+
+      '기사 출처는 각 기사 아래에 있어요. 사진은 실제 뉴스 보도 사진입니다.'));
+
+    // 포켓몬 살짝 배치
+    var spots = [
+      {img:POKE[1], top:'20%', right:'-6px', w:'96px'},
+      {img:POKE[2], top:'64%', left:'-8px', w:'84px'},
+      {img:POKE[3], top:'88%', right:'2%', w:'90px'}
+    ];
+    spots.forEach(function(s){
+      var im = document.createElement('img');
+      im.src = s.img; im.className='poke-float'; im.alt='';
+      im.style.width = s.w;
+      if(s.top) im.style.top = s.top;
+      if(s.left) im.style.left = s.left;
+      if(s.right) im.style.right = s.right;
+      document.body.appendChild(im);
+    });
+
+    document.getElementById('todayLabel').textContent = '📰 '+d.date.replace(/-/g,'.')+' ('+d.weekday+') 제'+d.issue+'호';
+  }
+
+  // ---- 미니 사전 ----
+  var DICT = {};
+  var ov = document.getElementById('dictOv');
+  var dlg = document.getElementById('dict');
+  function closeDict(){ ov.classList.remove('on'); dlg.classList.remove('on'); }
+  ov.addEventListener('click', closeDict);
+  document.getElementById('dictClose').addEventListener('click', closeDict);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeDict(); });
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('.w');
+    if(!b) return;
+    var w = b.getAttribute('data-w');
+    var info = DICT[w] || { mean:'국어사전에서 찾아보세요!', link:'https://ko.dict.naver.com/#/search?query='+encodeURIComponent(w) };
+    document.getElementById('dictWord').textContent = w;
+    document.getElementById('dictMean').textContent = info.mean || '국어사전에서 찾아보세요!';
+    document.getElementById('dictLink').href = info.link || ('https://ko.dict.naver.com/#/search?query='+encodeURIComponent(w));
+    ov.classList.add('on'); dlg.classList.add('on');
+  });
+
+  // ---- 데이터 불러오기: 항상 최신 (캐시 건너뛰기) ----
+  function load(){
+    var stamp = Date.now();
+    return fetch('data/latest.json?ts='+stamp, {cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error('latest '+r.status); return r.json(); })
+      .then(function(d){
+        // 같은 날짜 파일도 함께 최신으로 맞춰 둠 (매일 새 호 파일 보관용)
+        return fetch('data/'+d.date+'.json?ts='+stamp, {cache:'no-store'})
+          .then(function(r){ return r.ok ? r.json() : d; })
+          .catch(function(){ return d; });
+      });
+  }
+
+  load().then(function(d){
+    DICT = d.words || {};
+    render(d);
+  }).catch(function(err){
+    app.innerHTML = '<div class="loading">신문을 불러오지 못했어요.<br><small style="color:#B3261E">'+esc(err.message)+'</small><br><br>'+
+      '<button class="home-btn" type="button" onclick="location.reload()">다시 시도</button></div>';
+  });
+})();
+</script>
+</body>
+</html>

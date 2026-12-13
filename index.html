@@ -83,6 +83,8 @@
   }
   .tab:active{transform:scale(.96)}
   .tab.active{background:var(--yellow);color:#463400;box-shadow:0 6px 14px rgba(255,203,5,.45)}
+  a.tab{text-decoration:none;cursor:pointer}
+  .tab.news-tab{background:#E8F0FA;color:#16345C;box-shadow:inset 0 0 0 2px #C9DCF1}
   .tab .badge{
     background:var(--red);color:#fff;border-radius:999px;
     font-size:11px;font-weight:900;min-width:20px;height:20px;padding:0 5px;
@@ -2213,6 +2215,7 @@
       <button class="tab" data-act="tab" data-tab="study" type="button">🔥 미션</button>
       <button class="tab" data-act="tab" data-tab="dex" type="button">🔴 포켓몬 도감 <span class="badge js-ball-count">0</span></button>
       <button class="tab" data-act="tab" data-tab="praise" type="button">🌟 칭찬 <span class="badge praise-badge js-praise-count">0</span></button>
+      <a class="tab news-tab" href="newspaper/" aria-label="오늘의 신문 보기">📰 오늘의 신문</a>
     </nav>
 
     <div class="top-tools">
