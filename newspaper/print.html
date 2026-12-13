@@ -45,9 +45,11 @@
   .cheer .txt .mi{display:block;margin-top:.3mm;font-weight:800;color:#5C3A00;font-size:6.9pt}
 
   /* ---------- columns ---------- */
-  /* 두 단: 기사를 위에서 아래로 흘려 단을 채우므로 4건이든 5건이든 자동으로 나뉜다 */
-  .cols{flex:1;column-count:2;column-gap:4mm;column-rule:.5pt solid var(--thin);margin-top:1.8mm;min-height:0;column-fill:auto}
-  .art{break-inside:avoid;page-break-inside:avoid;margin:0 0 var(--gap)}
+  /* 두 단: 기사를 위에서 아래로 흘려 단을 채우고, 두 단 높이를 고르게 맞춘다 */
+  .cols{flex:1;column-count:2;column-gap:4mm;column-rule:.5pt solid var(--thin);margin-top:1.8mm;min-height:0;column-fill:balance}
+  .art{margin:0 0 var(--gap);break-inside:auto}
+  .art .hd,.art h2,.art .sub{break-after:avoid;break-inside:avoid}
+  .art figure{break-inside:avoid}
   .art:last-child{margin-bottom:0}
 
   .art{border-bottom:.6pt solid var(--thin);padding-bottom:1.4mm}
