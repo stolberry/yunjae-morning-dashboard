@@ -239,7 +239,7 @@
       '<span class="srcs">사진은 실제 뉴스 보도 사진이며 촬영·배포처를 사진 아래에 밝혔습니다 · 기사 출처: '+esc(uniq.join(' · '))+'</span>';
     host.appendChild(pf);
 
-    [ {i:1,right:'1.2mm',top:'60mm',w:'11mm'}, {i:3,left:'1mm',bottom:'46mm',w:'10mm'} ].forEach(function(p){
+    [ {i:1,right:'0.6mm',top:'62mm',w:'6.4mm'}, {i:3,left:'0.6mm',bottom:'58mm',w:'6.2mm'} ].forEach(function(p){
       var im2 = document.createElement('img'); im2.src=POKE[p.i]; im2.className='poke';
       im2.style.width=p.w; if(p.right)im2.style.right=p.right; if(p.left)im2.style.left=p.left;
       if(p.top)im2.style.top=p.top; if(p.bottom)im2.style.bottom=p.bottom;
