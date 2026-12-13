@@ -10,11 +10,11 @@
   :root{
     --navy:#102a43; --navy2:#162d59; --ink:#111111;
     --paper:#FFFFFF; --line:#B9B2A4; --thin:#DCD6C8; --muted:#5A554C;
-    --fsb:6.5pt;      /* 본문 글자 */
+    --fsb:6.8pt;      /* 본문 글자 */
     --lh:1.42;        /* 줄 간격 */
-    --imgh:16mm;      /* 사진 높이 */
-    --imgw:24mm;      /* 사진 너비 */
-    --title:10.4pt;   /* 기사 제목 */
+    --imgh:13mm;      /* 사진 높이 */
+    --imgw:22mm;      /* 사진 너비 */
+    --title:10.5pt;   /* 기사 제목 */
     --gap:1.7mm;      /* 기사 사이 여백 */
     --pad:7mm 8mm 5mm;
   }
@@ -111,6 +111,8 @@
   var host = document.getElementById('paperBody');
   // 인쇄용에서 표·그래프를 넣을 기사 (지면이 A4 한 장이라 세 개만)
   var EXTRA_OK = { oil:1, history:1, sports:1 };
+  // 지면에서 어느 단에 놓을지 (두 단 높이를 고르게)
+  var COL = { g20:1, oil:1, history:1, expo:2, sports:2, science:2 };
 
   var q = new URLSearchParams(location.search);           // 맞춤 조절용(인쇄 검수)
   var R = document.documentElement.style;
@@ -206,7 +208,7 @@
       }
       a.body.forEach(function(t){ card.appendChild(el('p','tx', tx(t))); });
       if(EXTRA_OK[a.id]){ var x = extra(a.extra); if(x) card.appendChild(x); }
-      (i < 3 ? c1 : c2).appendChild(card);
+      ((COL[a.id] || (i < 3 ? 1 : 2)) === 2 ? c2 : c1).appendChild(card);
     });
     cols.appendChild(c1); cols.appendChild(c2);
     host.appendChild(cols);
