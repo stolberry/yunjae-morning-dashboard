@@ -69,7 +69,8 @@
   .art p.tx strong{font-weight:900}
 
   /* mini table / chart */
-  .x{border:.5pt solid var(--thin);border-radius:.8mm;padding:.9mm 1.3mm;margin:.3mm 0 .6mm;background:#FCFBF6}
+  /* 표·그래프는 단 경계에서 쪼개지지 않게 통째로 한 단에 넣는다 */
+  .x{border:.5pt solid var(--thin);border-radius:.8mm;padding:.9mm 1.3mm;margin:.3mm 0 .6mm;background:#FCFBF6;break-inside:avoid;page-break-inside:avoid}
   .x .xt{font-size:5.5pt;font-weight:900;color:var(--navy);margin-bottom:.6mm;letter-spacing:-.1pt}
   table.mt{width:100%;border-collapse:collapse;font-size:5.9pt;line-height:1.26}
   table.mt th{background:#EDF2F9;color:var(--navy);font-weight:900;padding:.45mm .7mm;border:.4pt solid #D6E1EF;text-align:left}
