@@ -230,12 +230,13 @@
     if(x.type === 'bars'){
       box.appendChild(el('div','xcap','↔ 막대가 길수록 값이 커요'));
       var wrap = el('div','bars');
+      var maxVal = (x.max && x.max > 0) ? x.max : Math.max.apply(null, x.bars.map(function(b){ return Number(b.value) || 0; })) || 1;
       x.bars.forEach(function(b){
         var row = el('div','bar-row');
         row.appendChild(el('span',null,esc(b.label)));
         var tr = el('div','bar-track');
         var fill = el('div','bar-fill');
-        fill.style.width = Math.max(2, Math.round(b.value / x.max * 100)) + '%';
+        fill.style.width = Math.max(2, Math.round((Number(b.value) || 0) / maxVal * 100)) + '%';
         tr.appendChild(fill);
         row.appendChild(tr);
         row.appendChild(el('span','val', b.value.toLocaleString('ko-KR')));

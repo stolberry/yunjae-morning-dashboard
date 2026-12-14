@@ -98,6 +98,7 @@
    "extra": {
     "type": "bars",
     "title": "올해 가장 빛난 스포츠 스타 (이름을 적어 준 비율, %)",
+    "max": 65,
     "bars": [
      { "label": "손흥민", "value": 59.2 },
      { "label": "이강인", "value": 23.2 },
