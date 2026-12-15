@@ -345,7 +345,7 @@
     var pvPoke = document.createElement('img');
     pvPoke.src = POKE[3]; pvPoke.className = 'poke'; pvPoke.alt = '';
     pv.appendChild(pvPoke);
-    pv.appendChild(el('span','badge','🗣️ 오늘의 속담'));
+    pv.appendChild(el('span','badge','💬 오늘의 속담'));
     pv.appendChild(el('h3','', esc(d.proverb.word)));
     pv.appendChild(el('p',null, esc(d.proverb.mean)));
     pv.appendChild(el('div','ex','<b>예문</b> · '+esc(d.proverb.example)));
@@ -354,7 +354,7 @@
 
     app.appendChild(el('div','foot',
       '윤재 어린이 일간신문 · 제'+d.issue+'호 ('+d.date+')<br>'+
-      '기사 출처는 각 기사 아래에 있어요. 사진은 실제 뉴스 보도 사진입니다.'));
+      '기사 출처는 각 기사 아래에 있어요. 사진·그림은 실제 보도 사진과 공개 자료입니다.'));
 
     document.getElementById('todayLabel').textContent = '📰 '+d.date.replace(/-/g,'.')+' ('+d.weekday+') 제'+d.issue+'호';
     // 포켓몬은 지면의 빈자리(제호·배너·속담 카드)에만 살짝

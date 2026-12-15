@@ -244,7 +244,7 @@
     bot.appendChild(b1);
 
     var b2 = el('div','bcard proverb');
-    b2.appendChild(el('span','lb','🗣️ 오늘의 속담'));
+    b2.appendChild(el('span','lb','💬 오늘의 속담'));
     b2.appendChild(el('div','w', esc(d.proverb.word)));
     b2.appendChild(el('p',null, esc(d.proverb.mean)));
     b2.appendChild(el('div','ex','예문 · '+esc(d.proverb.example)));
@@ -255,7 +255,7 @@
     var uniq = srcs.filter(function(v,i){return srcs.indexOf(v)===i;});
     var pf = el('div','pagefoot');
     pf.innerHTML = '<span>윤재 어린이 일간신문 · 제'+d.issue+'호 · '+d.date+'</span>'+
-      '<span class="srcs">사진은 실제 뉴스 보도 사진이며 촬영·배포처를 사진 아래에 밝혔습니다 · 기사 출처: '+esc(uniq.join(' · '))+'</span>';
+      '<span class="srcs">사진·그림은 실제 보도 사진과 공개 자료이며 촬영·배포처를 아래에 밝혔습니다 · 기사 출처: '+esc(uniq.join(' · '))+'</span>';
     host.appendChild(pf);
 
     [ {i:1,right:'0.6mm',top:'62mm',w:'6.4mm'}, {i:3,left:'0.6mm',bottom:'58mm',w:'6.2mm'} ].forEach(function(p){
