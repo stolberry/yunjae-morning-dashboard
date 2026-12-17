@@ -178,9 +178,10 @@
   function fitToPage(){
     var cols = document.querySelector('.cols');
     if(!cols) return;
-    var fs = parseFloat(R.getPropertyValue('--fsb')) || 8;
-    var iw = parseFloat(R.getPropertyValue('--imgw')) || 52;
-    var ih = parseFloat(R.getPropertyValue('--imgh')) || 33;
+    var cs = getComputedStyle(document.documentElement);
+    var fs = parseFloat(R.getPropertyValue('--fsb')) || parseFloat(cs.getPropertyValue('--fsb')) || 8;
+    var iw = parseFloat(R.getPropertyValue('--imgw')) || parseFloat(cs.getPropertyValue('--imgw')) || 52;
+    var ih = parseFloat(R.getPropertyValue('--imgh')) || parseFloat(cs.getPropertyValue('--imgh')) || 33;
     var guard = 0;
     while(guard++ < 16 && cols.scrollWidth > cols.clientWidth + 1 && fs > 6){
       fs -= 0.2; iw -= 1.5; ih -= 1;
