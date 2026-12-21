@@ -68,6 +68,29 @@
   .art p.tx u{text-decoration:underline;text-decoration-color:#4A90E2;text-underline-offset:1pt;font-weight:900}
   .art p.tx strong{font-weight:900}
 
+  /* 생각 화두 — 본문·표 아래, 은은한 연보라 박스 (본문 크기를 따라간다) */
+  .art .think{border:.5pt solid #CBBDEF;border-left:1.5pt solid #7B5DD1;border-radius:.9mm;
+    background:linear-gradient(120deg,#F4EFFF 0%,#F8F3FF 55%,#FFF9E0 100%);
+    padding:1mm 1.5mm 1.1mm;margin:.4mm 0 .9mm;break-inside:avoid;page-break-inside:avoid}
+  .art .think .th-h{font-family:"Noto Serif KR","Nanum Myeongjo",serif;font-size:calc(var(--fsb) * 1.02);line-height:1.25;
+    font-weight:900;color:#55389C;letter-spacing:-.2pt;margin-bottom:.4mm;word-break:keep-all}
+  .art .think ul{list-style:none;margin:0;padding:0}
+  .art .think li{display:grid;grid-template-columns:auto 1fr;gap:1mm;align-items:start;font-size:calc(var(--fsb) * .9);
+    line-height:1.42;font-weight:800;color:#2C2545;letter-spacing:-.12pt;word-break:keep-all;margin-top:.35mm}
+  .art .think li .qn{display:inline-flex;align-items:center;justify-content:center;width:calc(var(--fsb) * 1.05);height:calc(var(--fsb) * 1.05);
+    border-radius:50%;background:#7B5DD1;color:#fff;font-size:calc(var(--fsb) * .62);font-weight:900;line-height:1;margin-top:.2mm}
+  .art .think li strong{color:#4B2F9A;font-weight:900}
+
+  /* 2개 심층 기사 지면: 본문은 JS에서 9.2pt·1.52로 시작하고, 표·사진 설명도 조금 더 크게 */
+  .sheet.two .art .badge{font-size:6.6pt}
+  .sheet.two .art .sub{font-size:7.9pt}
+  .sheet.two .art figcaption{font-size:6.2pt}
+  .sheet.two .x .xt{font-size:6.2pt}
+  .sheet.two table.mt{font-size:6.6pt}
+  .sheet.two ul.tl li{font-size:6.6pt;grid-template-columns:27mm 1fr}
+  .sheet.two .xb{font-size:6.1pt}
+  .sheet.two .xc{font-size:5.4pt}
+
   /* mini table / chart */
   /* 표·그래프는 단 경계에서 쪼개지지 않게 통째로 한 단에 넣는다 */
   .x{border:.5pt solid var(--thin);border-radius:.8mm;padding:.9mm 1.3mm;margin:.3mm 0 .6mm;background:#FCFBF6;break-inside:avoid;page-break-inside:avoid}
@@ -175,21 +198,91 @@
     return box;
   }
 
-  function fitToPage(){
+  function fitToPage(two){
     var cols = document.querySelector('.cols');
     if(!cols) return;
+    function over(){ return cols.scrollWidth > cols.clientWidth + 1; }
+    // 둘째(오른쪽) 단이 위에서부터 얼마나 채워졌는지 0~1
+    function fill2(){
+      var cr = cols.getBoundingClientRect();
+      var mid = cr.left + cr.width / 2;
+      var lowest = cr.top;
+      var walker = document.createTreeWalker(cols, NodeFilter.SHOW_TEXT, null, false);
+      var rng = document.createRange();
+      var n;
+      while((n = walker.nextNode())){
+        if(!n.nodeValue || !n.nodeValue.replace(/\s/g,'')) continue;
+        rng.selectNodeContents(n);
+        var rs = rng.getClientRects();
+        for(var i = 0; i < rs.length; i++){
+          var r = rs[i];
+          if(r.width < 1 || r.height < 1) continue;
+          if(r.left >= mid - 1 && r.bottom > lowest) lowest = r.bottom;
+        }
+      }
+      var boxes = cols.querySelectorAll('img,.x,.think,table');
+      for(var j = 0; j < boxes.length; j++){
+        var br = boxes[j].getBoundingClientRect();
+        if(br.width > 1 && br.height > 1 && br.left >= mid - 1 && br.bottom > lowest) lowest = br.bottom;
+      }
+      return Math.max(0, Math.min(1, (lowest - cr.top) / cr.height));
+    }
     var cs = getComputedStyle(document.documentElement);
-    var fs = parseFloat(R.getPropertyValue('--fsb')) || parseFloat(cs.getPropertyValue('--fsb')) || 8;
+    var fs = parseFloat(R.getPropertyValue('--fsb')) || parseFloat(cs.getPropertyValue('--fsb')) || 8.3;
     var iw = parseFloat(R.getPropertyValue('--imgw')) || parseFloat(cs.getPropertyValue('--imgw')) || 52;
     var ih = parseFloat(R.getPropertyValue('--imgh')) || parseFloat(cs.getPropertyValue('--imgh')) || 33;
     var guard = 0;
-    while(guard++ < 16 && cols.scrollWidth > cols.clientWidth + 1 && fs > 6){
+    while(guard++ < 24 && over() && fs > 6){
       fs -= 0.2; iw -= 1.5; ih -= 1;
       R.setProperty('--fsb', fs.toFixed(1)+'pt');
       R.setProperty('--imgw', iw.toFixed(1)+'mm');
       R.setProperty('--imgh', ih.toFixed(1)+'mm');
     }
-    cols.setAttribute('data-fs', fs.toFixed(1));
+    // 2개 기사 지면: 글이 짧아 오른쪽 단이 비면 글자를 조금씩 키워 두 단을 고르게 채운다
+    if(two){
+      var MAX = 10.8, TARGET = 0.95;
+      var steps = [0.3, 0.2, 0.1, 0.05, 0.02];
+      for(var s = 0; s < steps.length; s++){
+        var g = 0;
+        while(g++ < 12 && !over() && fs + steps[s] <= MAX + 0.0001 && fill2() < TARGET){
+          var before = fs;
+          fs = fs + steps[s];
+          R.setProperty('--fsb', fs.toFixed(2)+'pt');
+          if(over()){ fs = before; R.setProperty('--fsb', fs.toFixed(2)+'pt'); break; }
+        }
+      }
+    }
+    cols.setAttribute('data-fs', fs.toFixed(2));
+    if(two) cols.setAttribute('data-fill2', fill2().toFixed(2));
+  }
+
+  // 생각 화두: {title, questions:[...]} · 문자열 배열 · 문자열 하나 모두 받는다
+  function thought(t){
+    if(t == null) return null;
+    var title = '💭 함께 생각해 볼까요?';
+    var qs = [];
+    function push(v){
+      if(v == null) return;
+      if(Array.isArray(v)){ v.forEach(push); return; }
+      var s = String(v).trim(); if(s) qs.push(s);
+    }
+    if(typeof t === 'string' || Array.isArray(t)) push(t);
+    else if(typeof t === 'object'){
+      if(typeof t.title === 'string' && t.title.trim()) title = t.title.trim();
+      push(t.questions != null ? t.questions : (t.question != null ? t.question : t.items));
+    }
+    if(!qs.length) return null;
+    var box = el('div','think');
+    box.appendChild(el('div','th-h', esc(title)));
+    var ul = el('ul');
+    qs.forEach(function(q2, i){
+      var li = el('li');
+      li.appendChild(el('span','qn', String(i + 1)));
+      li.appendChild(el('span', null, tx(q2)));
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    return box;
   }
 
   function render(d){
@@ -229,6 +322,7 @@
       }
       a.body.forEach(function(t){ card.appendChild(el('p','tx', tx(t))); });
       if(a.extra){ var x = extra(a.extra); if(x) card.appendChild(x); }
+      var th = thought(a.thought); if(th) card.appendChild(th);
       cols.appendChild(card);
     });
     host.appendChild(cols);
@@ -268,7 +362,18 @@
 
     // 지면이 A4 한 장을 넘어 세 번째 단으로 흘러나가면, 기사가 많거나 긴 날이므로
     // 본문 글씨와 사진을 조금씩 줄여 두 단 안에 들어오게 한다.
-    fitToPage();
+    // 2개 기사(심층 기사) 지면은 더 읽기 편한 크기에서 시작해, 남는 자리는 조금 키워 맞춘다.
+    var two = d.articles.length <= 2;
+    if(two){
+      var sheet = document.getElementById('sheet');
+      if(sheet) sheet.classList.add('two');
+      if(!q.get('fs')) R.setProperty('--fsb', '9.2pt');
+      if(!q.get('lh')) R.setProperty('--lh', '1.52');
+      if(!q.get('ih')) R.setProperty('--imgh', '38mm');
+      if(!q.get('iw')) R.setProperty('--imgw', '58mm');
+      if(!q.get('ti')) R.setProperty('--title', '13.5pt');
+    }
+    fitToPage(two);
 
     var r = document.getElementById('ready');
     r.textContent = '인쇄 준비 완료 · ' + d.date;
