@@ -102,7 +102,8 @@
   .sheet.two .artg .side figure{float:none;width:100%;margin:0 0 1.4mm;display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
   .sheet.two .artg .side figure img{width:100%;height:var(--imgh);min-height:var(--imgh);flex:1 1 auto;object-fit:cover;object-position:center 30%}
   .sheet.two .artg .side .x{margin:0;padding:.9mm 1.2mm 1mm;flex:none}
-  .sheet.two .artg .main{min-width:0}
+  .sheet.two .artg .main{min-width:0;display:flex;flex-direction:column}
+  .sheet.two .artg .main p.tx:last-of-type{margin-bottom:1.8mm}
   /* 왼쪽 64mm 칸에 들어가는 표·그래프·연표 글자와 칸 간격 */
   .sheet.two .artg .side .x .xt{font-size:6.5pt;margin-bottom:.6mm}
   .sheet.two .artg .side table.mt{font-size:6.4pt;line-height:1.24}
@@ -111,10 +112,11 @@
   .sheet.two .artg .side .xb{font-size:6.4pt;grid-template-columns:12.5mm 1fr 10mm;gap:.8mm;margin-bottom:.6mm}
   .sheet.two .artg .side .xb .tr{height:2.5mm}
   .sheet.two .artg .side .xc{font-size:5.5pt;margin-top:.4mm}
-  /* 기사 전체 폭 아래에 놓는 생각 화두 */
-  .sheet.two .art > .think{margin:1.8mm 0 0;padding:1.2mm 2mm 1.3mm}
-  .sheet.two .art > .think .th-h{font-size:calc(var(--fsb) * 1.08);margin-bottom:.7mm}
-  .sheet.two .art > .think li{font-size:calc(var(--fsb) * .94);line-height:1.46;margin-top:.55mm}
+  /* 생각 화두: 오른쪽 칸 본문 아래. 본문이 짧아도 칸 맨 아래에 붙어 왼쪽 칸과 끝선을 맞춘다 */
+  .sheet.two .think{margin:1.8mm 0 0;padding:1.2mm 2mm 1.3mm}
+  .sheet.two .think .th-h{font-size:calc(var(--fsb) * 1.08);margin-bottom:.7mm}
+  .sheet.two .think li{font-size:calc(var(--fsb) * .94);line-height:1.46;margin-top:.55mm}
+  .sheet.two .artg .main .think{margin-top:auto}
 
   /* mini table / chart */
   /* 표·그래프는 단 경계에서 쪼개지지 않게 통째로 한 단에 넣는다 */
@@ -344,16 +346,16 @@
       var x = a.extra ? extra(a.extra) : null;
       var th = thought(a.thought);
       if(two && (a.photo || x)){
-        // 2기사 지면: 왼쪽 칸에 사진과 표·그래프를 위아래로 모으고, 오른쪽 칸에 본문을 채운다
+        // 2기사 지면: 왼쪽 칸에 사진과 표·그래프를 위아래로 모으고, 오른쪽 칸에 본문과 생각 화두를 채운다
         var g = el('div','artg');
         var side = el('div','side');
         var f1 = fig(); if(f1) side.appendChild(f1);
         if(x) side.appendChild(x);
         var main = el('div','main');
         a.body.forEach(function(t){ main.appendChild(el('p','tx', tx(t))); });
+        if(th) main.appendChild(th);
         g.appendChild(side); g.appendChild(main);
         card.appendChild(g);
-        if(th) card.appendChild(th);
       } else {
         var f2 = fig(); if(f2) card.appendChild(f2);
         a.body.forEach(function(t){ card.appendChild(el('p','tx', tx(t))); });
