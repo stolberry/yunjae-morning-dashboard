@@ -81,15 +81,27 @@
     border-radius:50%;background:#7B5DD1;color:#fff;font-size:calc(var(--fsb) * .62);font-weight:900;line-height:1;margin-top:.2mm}
   .art .think li strong{color:#4B2F9A;font-weight:900}
 
-  /* 2개 심층 기사 지면: 본문은 JS에서 9.2pt·1.52로 시작하고, 표·사진 설명도 조금 더 크게 */
-  .sheet.two .art .badge{font-size:6.6pt}
-  .sheet.two .art .sub{font-size:7.9pt}
-  .sheet.two .art figcaption{font-size:6.2pt}
-  .sheet.two .x .xt{font-size:6.2pt}
-  .sheet.two table.mt{font-size:6.6pt}
-  .sheet.two ul.tl li{font-size:6.6pt;grid-template-columns:27mm 1fr}
-  .sheet.two .xb{font-size:6.1pt}
-  .sheet.two .xc{font-size:5.4pt}
+  /* 2개 심층 기사 지면: 좌우 2단 대신 위아래 1단 흐름(1번 기사 위, 2번 기사 아래).
+     본문은 JS에서 9.6pt·1.52로 시작해 A4 한 장에 꽉 차게 자동으로 키우거나 줄인다. */
+  .sheet.two .cols{column-count:1;column-rule:0}
+  .sheet.two .art{margin:0 0 2.6mm;padding-bottom:2.4mm;border-bottom:.8pt solid var(--line)}
+  .sheet.two .art:last-child{margin-bottom:0;padding-bottom:0;border-bottom:0}
+  .sheet.two .art .badge{font-size:7pt}
+  .sheet.two .art h2{font-size:var(--title);margin:.4mm 0 .5mm}
+  .sheet.two .art .sub{font-size:8.8pt;margin-bottom:1.2mm}
+  .sheet.two .art figcaption{font-size:6.8pt}
+  /* 본문 양쪽 정렬: 낱말은 끊지 않고(keep-all) 줄 끝을 맞추되, 낱말 사이가 벌어지지 않게
+     글자 사이를 고르게 펴는 inter-character 방식을 쓴다(지원 안 하면 기본 양쪽 정렬로 동작) */
+  .sheet.two .art p.tx{text-align:justify;text-justify:inter-character;margin:0 0 1mm}
+  .sheet.two .art p.tx:last-of-type{margin-bottom:0}
+  /* 표·그래프와 생각 화두는 본문 아래에 나란히(하나만 있으면 가운데) — 너무 넓어지지 않게 최대 100mm */
+  .sheet.two .art-foot{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:2.4mm;clear:both;margin-top:1.4mm}
+  .sheet.two .art-foot .x,.sheet.two .art-foot .think{flex:1 1 78mm;max-width:100mm;margin:0}
+  .sheet.two .x .xt{font-size:6.8pt}
+  .sheet.two table.mt{font-size:7.2pt}
+  .sheet.two ul.tl li{font-size:7.2pt;grid-template-columns:24mm 1fr}
+  .sheet.two .xb{font-size:6.6pt}
+  .sheet.two .xc{font-size:5.8pt}
 
   /* mini table / chart */
   /* 표·그래프는 단 경계에서 쪼개지지 않게 통째로 한 단에 넣는다 */
@@ -202,10 +214,9 @@
     var cols = document.querySelector('.cols');
     if(!cols) return;
     function over(){ return cols.scrollWidth > cols.clientWidth + 1; }
-    // 둘째(오른쪽) 단이 위에서부터 얼마나 채워졌는지 0~1
-    function fill2(){
+    // 지면(단)의 맨 아래 내용이 위에서부터 얼마나 찼는지 0~1
+    function fill(){
       var cr = cols.getBoundingClientRect();
-      var mid = cr.left + cr.width / 2;
       var lowest = cr.top;
       var walker = document.createTreeWalker(cols, NodeFilter.SHOW_TEXT, null, false);
       var rng = document.createRange();
@@ -216,14 +227,13 @@
         var rs = rng.getClientRects();
         for(var i = 0; i < rs.length; i++){
           var r = rs[i];
-          if(r.width < 1 || r.height < 1) continue;
-          if(r.left >= mid - 1 && r.bottom > lowest) lowest = r.bottom;
+          if(r.width >= 1 && r.height >= 1 && r.bottom > lowest) lowest = r.bottom;
         }
       }
-      var boxes = cols.querySelectorAll('img,.x,.think,table');
+      var boxes = cols.querySelectorAll('img,.x,.think,table,figure');
       for(var j = 0; j < boxes.length; j++){
         var br = boxes[j].getBoundingClientRect();
-        if(br.width > 1 && br.height > 1 && br.left >= mid - 1 && br.bottom > lowest) lowest = br.bottom;
+        if(br.width > 1 && br.height > 1 && br.bottom > lowest) lowest = br.bottom;
       }
       return Math.max(0, Math.min(1, (lowest - cr.top) / cr.height));
     }
@@ -238,22 +248,19 @@
       R.setProperty('--imgw', iw.toFixed(1)+'mm');
       R.setProperty('--imgh', ih.toFixed(1)+'mm');
     }
-    // 2개 기사 지면: 글이 짧아 오른쪽 단이 비면 글자를 조금씩 키워 두 단을 고르게 채운다
+    fs = parseFloat(fs.toFixed(2));
+    // 2개 기사 상하 1단 지면: 아래로 남는 자리만큼 글자를 0.05pt씩 키워 A4 한 장에 꽉 맞춘다(최대 10.5pt)
     if(two){
-      var MAX = 10.8, TARGET = 0.95;
-      var steps = [0.3, 0.2, 0.1, 0.05, 0.02];
-      for(var s = 0; s < steps.length; s++){
-        var g = 0;
-        while(g++ < 12 && !over() && fs + steps[s] <= MAX + 0.0001 && fill2() < TARGET){
-          var before = fs;
-          fs = fs + steps[s];
-          R.setProperty('--fsb', fs.toFixed(2)+'pt');
-          if(over()){ fs = before; R.setProperty('--fsb', fs.toFixed(2)+'pt'); break; }
-        }
+      var MAX = 10.5, step = 0.05, g = 0;
+      while(g++ < 60 && fs + step <= MAX + 0.0001){
+        var before = fs;
+        fs = parseFloat((fs + step).toFixed(2));
+        R.setProperty('--fsb', fs.toFixed(2)+'pt');
+        if(over()){ fs = before; R.setProperty('--fsb', fs.toFixed(2)+'pt'); break; }
       }
     }
     cols.setAttribute('data-fs', fs.toFixed(2));
-    if(two) cols.setAttribute('data-fill2', fill2().toFixed(2));
+    if(two) cols.setAttribute('data-fill', fill().toFixed(2));
   }
 
   // 생각 화두: {title, questions:[...]} · 문자열 배열 · 문자열 하나 모두 받는다
@@ -307,6 +314,7 @@
     host.appendChild(ch);
 
     var cols = el('div','cols');
+    var two = d.articles.length <= 2;   // 2개 심층 기사: 위아래 1단 지면
     d.articles.forEach(function(a,i){
       var card = el('article','art');
       var hd = el('div','hd'); hd.appendChild(el('span','badge', esc(a.emoji+' '+a.field)));
@@ -321,8 +329,18 @@
         card.appendChild(f);
       }
       a.body.forEach(function(t){ card.appendChild(el('p','tx', tx(t))); });
-      if(a.extra){ var x = extra(a.extra); if(x) card.appendChild(x); }
-      var th = thought(a.thought); if(th) card.appendChild(th);
+      var x = a.extra ? extra(a.extra) : null;
+      var th = thought(a.thought);
+      if(two && (x || th)){
+        // 상하 1단 지면: 표·그래프와 생각 화두를 본문 아래 한 줄에 나란히 묶는다
+        var foot = el('div','art-foot');
+        if(x) foot.appendChild(x);
+        if(th) foot.appendChild(th);
+        card.appendChild(foot);
+      } else {
+        if(x) card.appendChild(x);
+        if(th) card.appendChild(th);
+      }
       cols.appendChild(card);
     });
     host.appendChild(cols);
@@ -363,15 +381,14 @@
     // 지면이 A4 한 장을 넘어 세 번째 단으로 흘러나가면, 기사가 많거나 긴 날이므로
     // 본문 글씨와 사진을 조금씩 줄여 두 단 안에 들어오게 한다.
     // 2개 기사(심층 기사) 지면은 더 읽기 편한 크기에서 시작해, 남는 자리는 조금 키워 맞춘다.
-    var two = d.articles.length <= 2;
     if(two){
       var sheet = document.getElementById('sheet');
       if(sheet) sheet.classList.add('two');
-      if(!q.get('fs')) R.setProperty('--fsb', '9.2pt');
+      if(!q.get('fs')) R.setProperty('--fsb', '9.6pt');
       if(!q.get('lh')) R.setProperty('--lh', '1.52');
-      if(!q.get('ih')) R.setProperty('--imgh', '38mm');
-      if(!q.get('iw')) R.setProperty('--imgw', '58mm');
-      if(!q.get('ti')) R.setProperty('--title', '13.5pt');
+      if(!q.get('ih')) R.setProperty('--imgh', '40mm');
+      if(!q.get('iw')) R.setProperty('--imgw', '64mm');
+      if(!q.get('ti')) R.setProperty('--title', '15pt');
     }
     fitToPage(two);
 
